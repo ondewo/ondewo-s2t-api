@@ -2,6 +2,30 @@
 
 *****************
 
+## Release ONDEWO S2T API 7.7.0
+
+### New Features
+
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Turn decisions on a stream:
+  `TranscribeStreamResponse.turn_decision` (`TurnDecision`) reports what the server decided about the caller's turn
+  on that chunk. Every final carries why the utterance ended (`OUTCOME_FINISHED` by the turn detector,
+  `OUTCOME_HOLD_ELAPSED`, `OUTCOME_SILENCE_LIMIT` after a turn judged not finished, `OUTCOME_END_OF_SPEECH` by the
+  voice activity detection without a detector verdict, `OUTCOME_MAX_UTTERANCE_DURATION`, `OUTCOME_END_OF_STREAM`),
+  and every chunk where the turn detector kept the utterance open carries that verdict (`OUTCOME_NOT_FINISHED`,
+  `OUTCOME_NO_VERDICT`, `OUTCOME_DICTATION_GUARD`, `OUTCOME_HOLD_UNCERTAIN`, `OUTCOME_HOLD_MIN_DELAY`), with the
+  stream's turn detector, the end-of-turn probability and threshold where the detector gives one, and the seconds of
+  silence since the end of the caller's speech. With non-final results on it rides on the response of that chunk;
+  otherwise one non-final response carries it with the text so far. Opt in with
+  `TranscriptionReturnOptions.return_turn_decisions`, fixed per stream like `return_end_of_speech_candidate` (a
+  mid-stream `return_options` block must repeat it).
+
+### Backwards Compatibility
+
+Only new fields. `return_turn_decisions` defaults to `false`, so a client that does not opt in never receives a
+response with `turn_decision` set; a 7.6.0 client ignores the field.
+
+*****************
+
 ## Release ONDEWO S2T API 7.6.0
 
 ### New Features

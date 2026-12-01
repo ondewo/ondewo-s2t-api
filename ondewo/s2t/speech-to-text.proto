@@ -358,6 +358,14 @@ message TranscriptionReturnOptions {
     // stream. Defaults to false: no candidate is sent, exactly as before this field existed.
     bool return_end_of_speech_candidate = 9;
 
+    // Optional. Whether the server reports its turn decisions on a stream (see
+    // <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and
+    // each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for
+    // diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
+    // <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
+    // false: no decision is sent, exactly as before this field existed.
+    bool return_turn_decisions = 10;
+
 }
 
 // Configuration of the options to detect utterances
@@ -550,12 +558,117 @@ message TranscribeStreamResponse {
     // differ. Always false otherwise.
     bool end_of_speech_candidate = 9;
 
+    // The server's decision about the caller's turn on this chunk. Sent only when the request set
+    // <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended,
+    // and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation
+    // guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With
+    // non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send
+    // nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
+    // otherwise.
+    TurnDecision turn_decision = 10;
+
     // The configuration to override the default configuration
     oneof oneof_config {
 
         // The configuration for the transcription
         TranscribeRequestConfig config = 8;
     }
+
+}
+
+// TurnDecision is what the server decided about the caller's turn on one chunk of a stream (see <code>TranscribeStreamResponse.turn_decision</code>): why an utterance ended, or why it was kept open.
+message TurnDecision {
+
+    // What the server decided.
+    enum Outcome {
+
+        // Unspecified. Never sent.
+        OUTCOME_UNSPECIFIED = 0;
+
+        // Not final: the turn detector judged the turn not finished. The utterance stays open until the caller speaks
+        // again or the silence reaches <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>.
+        OUTCOME_NOT_FINISHED = 1;
+
+        // Not final: the turn detector gave no usable verdict (unreachable, too late or an unusable answer), which
+        // counts as not finished.
+        OUTCOME_NO_VERDICT = 2;
+
+        // Not final: the text stops in the middle of a dictated value (a number, an IBAN, ...), so the turn counts as
+        // not finished without asking the turn detector.
+        OUTCOME_DICTATION_GUARD = 3;
+
+        // Not final: the turn detector judged the turn finished, but with a probability inside a hold band, so the
+        // utterance is held for the band's silence before it is committed.
+        OUTCOME_HOLD_UNCERTAIN = 4;
+
+        // Not final: the turn detector judged the turn finished, committed only after the minimum endpointing delay of
+        // silence.
+        OUTCOME_HOLD_MIN_DELAY = 5;
+
+        // Final: the turn detector judged the turn finished.
+        OUTCOME_FINISHED = 6;
+
+        // Final: a hold (<code>OUTCOME_HOLD_UNCERTAIN</code>, <code>OUTCOME_HOLD_MIN_DELAY</code>) ran out in silence.
+        OUTCOME_HOLD_ELAPSED = 7;
+
+        // Final: after a turn kept open as not finished, the silence reached
+        // <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>.
+        OUTCOME_SILENCE_LIMIT = 8;
+
+        // Final: the voice activity detection found the end of speech (<code>min_duration_off</code> of silence) and no
+        // turn detector was asked: there is no turn detection on the stream (<code>turn_detector</code> is
+        // <code>TURN_DETECTOR_UNSPECIFIED</code>), or the audio after the last partial window was too short or too
+        // quiet to judge.
+        OUTCOME_END_OF_SPEECH = 9;
+
+        // Final: the utterance reached the server's maximum utterance duration.
+        OUTCOME_MAX_UTTERANCE_DURATION = 10;
+
+        // Final: the stream ended during the utterance.
+        OUTCOME_END_OF_STREAM = 11;
+
+    }
+
+    // The turn detector of the stream (the variant of <code>TurnDetectionOptions.oneof_turn_detector</code> in use).
+    enum TurnDetector {
+
+        // No turn detection on this stream.
+        TURN_DETECTOR_UNSPECIFIED = 0;
+
+        // <code>TurnDetectionOptions.turn_detection_chat_llm_options</code>
+        TURN_DETECTOR_CHAT_LLM = 1;
+
+        // <code>TurnDetectionOptions.turn_detection_end_of_utterance_llm_options</code>
+        TURN_DETECTOR_END_OF_UTTERANCE_LLM = 2;
+
+        // <code>TurnDetectionOptions.turn_detection_ondewo_de_options</code>
+        TURN_DETECTOR_ONDEWO_DE = 3;
+
+        // <code>TurnDetectionOptions.turn_detection_ondewo_de_fusion_options</code>
+        TURN_DETECTOR_ONDEWO_DE_FUSION = 4;
+
+        // <code>TurnDetectionOptions.turn_detection_pipecat_smart_turn_options</code>
+        TURN_DETECTOR_PIPECAT_SMART_TURN = 5;
+
+    }
+
+    // What the server decided.
+    Outcome outcome = 1;
+
+    // The turn detector of the stream, also on outcomes it did not decide (e.g. <code>OUTCOME_SILENCE_LIMIT</code>).
+    TurnDetector turn_detector = 2;
+
+    // The end-of-turn probability the turn detector gave on this chunk, 0 - 1. Unset when it gave none on this chunk:
+    // a chat LLM answers only yes or no, and <code>OUTCOME_NO_VERDICT</code>, <code>OUTCOME_DICTATION_GUARD</code> and
+    // a final the detector was not asked for carry none.
+    optional float end_of_turn_probability = 3;
+
+    // The threshold <code>end_of_turn_probability</code> was compared with. Set exactly when the probability is.
+    optional float end_of_turn_probability_threshold = 4;
+
+    // Seconds from the end of the caller's speech, as the voice activity detection placed it, to the end of this
+    // chunk. 0 while the caller is still speaking (e.g. <code>OUTCOME_MAX_UTTERANCE_DURATION</code>).
+    float silence_seconds = 5;
 
 }
 
