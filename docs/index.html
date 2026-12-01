@@ -329,6 +329,10 @@
                       </li>
                     
                       <li>
+                        <a href="#ondewo.s2t.TurnDecision" class="title-badge message">TurnDecision</a>
+                      </li>
+                    
+                      <li>
                         <a href="#ondewo.s2t.TurnDetectionChatLlmOptions" class="title-badge message">TurnDetectionChatLlmOptions</a>
                       </li>
                     
@@ -431,6 +435,14 @@
                       </li>
                     
                       <li>
+                        <a href="#ondewo.s2t.TurnDecision.Outcome" class="title-badge enum">TurnDecision.Outcome</a>
+                      </li>
+                    
+                      <li>
+                        <a href="#ondewo.s2t.TurnDecision.TurnDetector" class="title-badge enum">TurnDecision.TurnDetector</a>
+                      </li>
+                    
+                      <li>
                         <a href="#ondewo.s2t.TurnDetectionContextTurn.Role" class="title-badge enum">TurnDetectionContextTurn.Role</a>
                       </li>
                     
@@ -468,7 +480,7 @@
       
         
         <h3 id="ondewo.s2t.Speech2Text" class="title-badge service">Speech2Text</h3>
-        <p><p>Speech-to-text service</p></p>
+        <p>Speech-to-text service</p>
 
         
         <div id="ondewo.s2t.Speech2Text-methods" class="service-methods">Service Methods</div>
@@ -583,7 +595,7 @@ id and a list of the language models loaded in the pipeline.</p>
       <div id="ondewo/s2t/speech-to-text.proto-messages" class="object-category">Messages</div>
       
         <h3 id="ondewo.s2t.AcousticModels" class="title-badge message">AcousticModels</h3>
-        <p><p>AcousticModels contains information about different types of acoustic models.</p></p>
+        <p>AcousticModels contains information about different types of acoustic models.</p>
 
         
           <table class="field-table">
@@ -670,7 +682,7 @@ id and a list of the language models loaded in the pipeline.</p>
         
       
         <h3 id="ondewo.s2t.AddDataToUserLanguageModelRequest" class="title-badge message">AddDataToUserLanguageModelRequest</h3>
-        <p><p>AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.</p></p>
+        <p>AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.</p>
 
         
           <table class="field-table">
@@ -702,7 +714,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.CkptFile" class="title-badge message">CkptFile</h3>
-        <p><p>CkptFile contains information about checkpoint files.</p></p>
+        <p>CkptFile contains information about checkpoint files.</p>
 
         
           <table class="field-table">
@@ -726,7 +738,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.CreateUserLanguageModelRequest" class="title-badge message">CreateUserLanguageModelRequest</h3>
-        <p><p>CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.</p></p>
+        <p>CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.</p>
 
         
           <table class="field-table">
@@ -750,7 +762,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.DeleteUserLanguageModelRequest" class="title-badge message">DeleteUserLanguageModelRequest</h3>
-        <p><p>DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.</p></p>
+        <p>DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.</p>
 
         
           <table class="field-table">
@@ -774,7 +786,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.LanguageModelPipelineId" class="title-badge message">LanguageModelPipelineId</h3>
-        <p><p>LanguageModelPipelineId contains information about a pipeline and its available language models.</p></p>
+        <p>LanguageModelPipelineId contains information about a pipeline and its available language models.</p>
 
         
           <table class="field-table">
@@ -805,7 +817,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.LanguageModels" class="title-badge message">LanguageModels</h3>
-        <p><p>LanguageModels contains information about language models.</p></p>
+        <p>LanguageModels contains information about language models.</p>
 
         
           <table class="field-table">
@@ -857,7 +869,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.ListS2tDomainsRequest" class="title-badge message">ListS2tDomainsRequest</h3>
-        <p><p>Request message to list available domains. Optionally also filters can be set.</p></p>
+        <p>Request message to list available domains. Optionally also filters can be set.</p>
 
         
           <table class="field-table">
@@ -888,7 +900,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.ListS2tDomainsResponse" class="title-badge message">ListS2tDomainsResponse</h3>
-        <p><p>Response message to list available domains</p></p>
+        <p>Response message to list available domains</p>
 
         
           <table class="field-table">
@@ -912,7 +924,7 @@ Example: A zip file with text files containing sentences or phrases in the targe
         
       
         <h3 id="ondewo.s2t.ListS2tLanguageModelsRequest" class="title-badge message">ListS2tLanguageModelsRequest</h3>
-        <p><p>ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.</p></p>
+        <p>ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.</p>
 
         
           <table class="field-table">
@@ -937,7 +949,7 @@ Example: [&quot;pipeline_1&quot;, &quot;pipeline_2&quot;] </p></td>
         
       
         <h3 id="ondewo.s2t.ListS2tLanguageModelsResponse" class="title-badge message">ListS2tLanguageModelsResponse</h3>
-        <p><p>ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.</p></p>
+        <p>ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.</p>
 
         
           <table class="field-table">
@@ -964,7 +976,7 @@ model_names: [&quot;model_3&quot;]}] </p></td>
         
       
         <h3 id="ondewo.s2t.ListS2tLanguagesRequest" class="title-badge message">ListS2tLanguagesRequest</h3>
-        <p><p>ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.</p></p>
+        <p>ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.</p>
 
         
           <table class="field-table">
@@ -996,7 +1008,7 @@ Example: [&quot;ondewo&quot;, &quot;partner_company&quot;] </p></td>
         
       
         <h3 id="ondewo.s2t.ListS2tLanguagesResponse" class="title-badge message">ListS2tLanguagesResponse</h3>
-        <p><p>Response message to list available languages</p></p>
+        <p>Response message to list available languages</p>
 
         
           <table class="field-table">
@@ -1020,7 +1032,7 @@ Example: [&quot;ondewo&quot;, &quot;partner_company&quot;] </p></td>
         
       
         <h3 id="ondewo.s2t.ListS2tNormalizationPipelinesRequest" class="title-badge message">ListS2tNormalizationPipelinesRequest</h3>
-        <p><p>The request message for <code>ListS2tNormalizationPipelines</code>.</p></p><p><p>Filter pipelines by attributes in request.</p></p>
+        <p>The request message for <code>ListS2tNormalizationPipelines</code>.</p><p>Filter pipelines by attributes in request.</p>
 
         
           <table class="field-table">
@@ -1044,7 +1056,7 @@ Example: [&quot;ondewo&quot;, &quot;partner_company&quot;] </p></td>
         
       
         <h3 id="ondewo.s2t.ListS2tNormalizationPipelinesResponse" class="title-badge message">ListS2tNormalizationPipelinesResponse</h3>
-        <p><p>The response message for <code>ListS2tNormalizationPipelines</code>.</p></p>
+        <p>The response message for <code>ListS2tNormalizationPipelines</code>.</p>
 
         
           <table class="field-table">
@@ -1070,7 +1082,7 @@ normalization pipelines with the specifications received in the <code>ListS2tNor
         
       
         <h3 id="ondewo.s2t.ListS2tPipelinesRequest" class="title-badge message">ListS2tPipelinesRequest</h3>
-        <p><p>Request to list all speech-to-text pipelines. Optionally also filter criteria can be set</p></p>
+        <p>Request to list all speech-to-text pipelines. Optionally also filter criteria can be set</p>
 
         
           <table class="field-table">
@@ -1116,7 +1128,7 @@ Default false: return registered and persisted (from config files) configs. </p>
         
       
         <h3 id="ondewo.s2t.ListS2tPipelinesResponse" class="title-badge message">ListS2tPipelinesResponse</h3>
-        <p><p>ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.</p></p>
+        <p>ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.</p>
 
         
           <table class="field-table">
@@ -1142,7 +1154,7 @@ description: {language: &quot;fr&quot;}, active: true, ...}] </p></td>
         
       
         <h3 id="ondewo.s2t.Logging" class="title-badge message">Logging</h3>
-        <p><p>Logging contains configuration for logging.</p></p>
+        <p>Logging contains configuration for logging.</p>
 
         
           <table class="field-table">
@@ -1173,7 +1185,7 @@ description: {language: &quot;fr&quot;}, active: true, ...}] </p></td>
         
       
         <h3 id="ondewo.s2t.OpenaiLlmOptions" class="title-badge message">OpenaiLlmOptions</h3>
-        <p><p>Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.</p></p>
+        <p>Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.</p>
 
         
           <table class="field-table">
@@ -1533,7 +1545,7 @@ undocumented API parameters. </p></td>
         
       
         <h3 id="ondewo.s2t.Parakeet" class="title-badge message">Parakeet</h3>
-        <p><p>Parakeet contains information about the Parakeet model.</p></p>
+        <p>Parakeet contains information about the Parakeet model.</p>
 
         
           <table class="field-table">
@@ -1585,7 +1597,7 @@ undocumented API parameters. </p></td>
         
       
         <h3 id="ondewo.s2t.PostProcessing" class="title-badge message">PostProcessing</h3>
-        <p><p>PostProcessing contains the configuration for post-processing.</p></p>
+        <p>PostProcessing contains the configuration for post-processing.</p>
 
         
           <table class="field-table">
@@ -1616,7 +1628,7 @@ undocumented API parameters. </p></td>
         
       
         <h3 id="ondewo.s2t.PostProcessingOptions" class="title-badge message">PostProcessingOptions</h3>
-        <p><p>Configuration of the post-processing options</p></p>
+        <p>Configuration of the post-processing options</p>
 
         
           <table class="field-table">
@@ -1662,7 +1674,7 @@ configuration. If not set, all values are replaced by the ones in current pipeli
         
       
         <h3 id="ondewo.s2t.PostProcessors" class="title-badge message">PostProcessors</h3>
-        <p><p>PostProcessors contains configurations for post-processors.</p></p>
+        <p>PostProcessors contains configurations for post-processors.</p>
 
         
           <table class="field-table">
@@ -1700,7 +1712,7 @@ configuration. If not set, all values are replaced by the ones in current pipeli
         
       
         <h3 id="ondewo.s2t.PtFiles" class="title-badge message">PtFiles</h3>
-        <p><p>PtFiles contains information about PT files.</p></p>
+        <p>PtFiles contains information about PT files.</p>
 
         
           <table class="field-table">
@@ -1731,7 +1743,7 @@ configuration. If not set, all values are replaced by the ones in current pipeli
         
       
         <h3 id="ondewo.s2t.Pyannote" class="title-badge message">Pyannote</h3>
-        <p><p>Pyannote contains configuration for the Pyannote voice activity detection model.</p></p><p><p>Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a></p></p>
+        <p>Pyannote contains configuration for the Pyannote voice activity detection model.</p><p>Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a></p>
 
         
           <table class="field-table">
@@ -1792,7 +1804,7 @@ Example <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutoria
         
       
         <h3 id="ondewo.s2t.S2tCloudProviderConfig" class="title-badge message">S2tCloudProviderConfig</h3>
-        <p><p>Configuration for cloud provider settings for Speech-to-Text (S2T).</p></p>
+        <p>Configuration for cloud provider settings for Speech-to-Text (S2T).</p>
 
         
           <table class="field-table">
@@ -1837,7 +1849,7 @@ Example <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutoria
         
       
         <h3 id="ondewo.s2t.S2tCloudProviderConfigAmazon" class="title-badge message">S2tCloudProviderConfigAmazon</h3>
-        <p><p>Configuration details specific to the Amazon web service speech-to-text provider.</p></p>
+        <p>Configuration details specific to the Amazon web service speech-to-text provider.</p>
 
         
           <table class="field-table">
@@ -1889,7 +1901,7 @@ More details at: <a href="https://docs.aws.amazon.com/transcribe/latest/dg/custo
         
       
         <h3 id="ondewo.s2t.S2tCloudProviderConfigDeepgram" class="title-badge message">S2tCloudProviderConfigDeepgram</h3>
-        <p><p>Configuration details specific to the Deepgram speech-to-text provider.</p></p>
+        <p>Configuration details specific to the Deepgram speech-to-text provider.</p>
 
         
           <table class="field-table">
@@ -1947,7 +1959,7 @@ corresponding punctuation marks. More details at: <a href="https://developers.de
         
       
         <h3 id="ondewo.s2t.S2tCloudProviderConfigGoogle" class="title-badge message">S2tCloudProviderConfigGoogle</h3>
-        <p><p>Configuration details specific to the Google speech-to-text provider.</p></p>
+        <p>Configuration details specific to the Google speech-to-text provider.</p>
 
         
           <table class="field-table">
@@ -2005,7 +2017,7 @@ Valid values are 0-30. A value of 0 or 1 will return a maximum of one. If omitte
         
       
         <h3 id="ondewo.s2t.S2tCloudProviderConfigMicrosoft" class="title-badge message">S2tCloudProviderConfigMicrosoft</h3>
-        <p><p>Configuration details specific to the Microsoft Azure speech-to-text provider.</p></p>
+        <p>Configuration details specific to the Microsoft Azure speech-to-text provider.</p>
 
         
           <table class="field-table">
@@ -2039,7 +2051,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tCloudServiceAmazon" class="title-badge message">S2tCloudServiceAmazon</h3>
-        <p><p>S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.</p></p>
+        <p>S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.</p>
 
         
           <table class="field-table">
@@ -2107,7 +2119,7 @@ More details at: <a href="https://docs.aws.amazon.com/transcribe/latest/dg/custo
         
       
         <h3 id="ondewo.s2t.S2tCloudServiceDeepgram" class="title-badge message">S2tCloudServiceDeepgram</h3>
-        <p><p>S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.</p></p>
+        <p>S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.</p>
 
         
           <table class="field-table">
@@ -2181,7 +2193,7 @@ punctuation marks. More details at: <a href="https://developers.deepgram.com/doc
         
       
         <h3 id="ondewo.s2t.S2tCloudServiceGoogle" class="title-badge message">S2tCloudServiceGoogle</h3>
-        <p><p>S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.</p></p>
+        <p>S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.</p>
 
         
           <table class="field-table">
@@ -2255,7 +2267,7 @@ Valid values are 0-30. A value of 0 or 1 will return a maximum of one. If omitte
         
       
         <h3 id="ondewo.s2t.S2tCloudServiceMicrosoft" class="title-badge message">S2tCloudServiceMicrosoft</h3>
-        <p><p>S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.</p></p>
+        <p>S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.</p>
 
         
           <table class="field-table">
@@ -2296,7 +2308,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tDescription" class="title-badge message">S2tDescription</h3>
-        <p><p>S2tDescription contains descriptive information about the speech-to-text pipeline.</p></p>
+        <p>S2tDescription contains descriptive information about the speech-to-text pipeline.</p>
 
         
           <table class="field-table">
@@ -2341,7 +2353,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tGetServiceInfoResponse" class="title-badge message">S2tGetServiceInfoResponse</h3>
-        <p><p>S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.</p></p>
+        <p>S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.</p>
 
         
           <table class="field-table">
@@ -2365,7 +2377,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tInference" class="title-badge message">S2tInference</h3>
-        <p><p>S2tInference contains information about inference models used in the speech-to-text pipeline.</p></p>
+        <p>S2tInference contains information about inference models used in the speech-to-text pipeline.</p>
 
         
           <table class="field-table">
@@ -2403,7 +2415,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tLlmPostProcessing" class="title-badge message">S2tLlmPostProcessing</h3>
-        <p><p>S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.</p></p>
+        <p>S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.</p>
 
         
           <table class="field-table">
@@ -2504,7 +2516,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions" class="title-badge message">S2tLlmPostProcessingInverseNormalizationOptions</h3>
-        <p><p>Configuration of the options to inverse-normalization task in LLM post-processing.</p></p>
+        <p>Configuration of the options to inverse-normalization task in LLM post-processing.</p>
 
         
           <table class="field-table">
@@ -2570,7 +2582,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tLlmPostProcessingNormalizationOptions" class="title-badge message">S2tLlmPostProcessingNormalizationOptions</h3>
-        <p><p>Configuration of the options to normalization task in LLM post-processing.</p></p>
+        <p>Configuration of the options to normalization task in LLM post-processing.</p>
 
         
           <table class="field-table">
@@ -2636,7 +2648,7 @@ to add timestamps and confidences to the resulted transcript. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tLlmPostProcessingSubTaskOptions" class="title-badge message">S2tLlmPostProcessingSubTaskOptions</h3>
-        <p><p>Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number,</p><p>date and time, credit card number, social security number, time zone).</p><p>Used by both normalization and inverse-normalization tasks.</p></p>
+        <p>Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number, date and time, credit card number, social security number, time zone). Used by both normalization and inverse-normalization tasks.</p>
 
         
           <table class="field-table">
@@ -2668,7 +2680,7 @@ when set. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tLlmPostProcessingSummarizationOptions" class="title-badge message">S2tLlmPostProcessingSummarizationOptions</h3>
-        <p><p>Configuration of the options to summarization task in LLM post-processing.</p></p>
+        <p>Configuration of the options to summarization task in LLM post-processing.</p>
 
         
           <table class="field-table">
@@ -2713,7 +2725,7 @@ when set. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tLlmPostProcessingTranslationOptions" class="title-badge message">S2tLlmPostProcessingTranslationOptions</h3>
-        <p><p>Configuration of the options to translation task in LLM post-processing.</p></p>
+        <p>Configuration of the options to translation task in LLM post-processing.</p>
 
         
           <table class="field-table">
@@ -2751,7 +2763,7 @@ when set. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tNormalization" class="title-badge message">S2tNormalization</h3>
-        <p><p>S2tNormalization contains configuration for the speech-to-text normalization.</p></p>
+        <p>S2tNormalization contains configuration for the speech-to-text normalization.</p>
 
         
           <table class="field-table">
@@ -2782,7 +2794,7 @@ when set. </p></td>
         
       
         <h3 id="ondewo.s2t.S2tPipelineId" class="title-badge message">S2tPipelineId</h3>
-        <p><p>The pipeline id for a specific pipeline configuration</p></p>
+        <p>The pipeline id for a specific pipeline configuration</p>
 
         
           <table class="field-table">
@@ -2806,7 +2818,7 @@ when set. </p></td>
         
       
         <h3 id="ondewo.s2t.Silero" class="title-badge message">Silero</h3>
-        <p><p>Silero contains configuration for the Silero voice activity detection model.</p></p><p><p>Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than</p><p><code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have</p><p>upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p></p><p><p>Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a></p></p>
+        <p>Silero contains configuration for the Silero voice activity detection model.</p><p>Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than <code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p><p>Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a></p>
 
         
           <table class="field-table">
@@ -2889,7 +2901,7 @@ Optional for the same reason as <code>threshold</code>: 0 means &apos;no padding
         
       
         <h3 id="ondewo.s2t.Speech2TextConfig" class="title-badge message">Speech2TextConfig</h3>
-        <p><p>Speech2TextConfig is a configuration message for the speech-to-text pipeline</p></p>
+        <p>Speech2TextConfig is a configuration message for the speech-to-text pipeline</p>
 
         
           <table class="field-table">
@@ -2962,7 +2974,7 @@ Optional for the same reason as <code>threshold</code>: 0 means &apos;no padding
         
       
         <h3 id="ondewo.s2t.StreamingServer" class="title-badge message">StreamingServer</h3>
-        <p><p>StreamingServer contains information about the streaming server.</p></p>
+        <p>StreamingServer contains information about the streaming server.</p>
 
         
           <table class="field-table">
@@ -3007,7 +3019,7 @@ Optional for the same reason as <code>threshold</code>: 0 means &apos;no padding
         
       
         <h3 id="ondewo.s2t.StreamingSpeechRecognition" class="title-badge message">StreamingSpeechRecognition</h3>
-        <p><p>StreamingSpeechRecognition contains information about streaming speech recognition settings.</p></p>
+        <p>StreamingSpeechRecognition contains information about streaming speech recognition settings.</p>
 
         
           <table class="field-table">
@@ -3081,7 +3093,7 @@ effective cadence is rounded up to whole <code>min_audio_chunk_size</code> chunk
         
       
         <h3 id="ondewo.s2t.SymSpell" class="title-badge message">SymSpell</h3>
-        <p><p>SymSpell contains configuration for the SymSpell spelling correction.</p></p>
+        <p>SymSpell contains configuration for the SymSpell spelling correction.</p>
 
         
           <table class="field-table">
@@ -3120,7 +3132,7 @@ takes longer to process!) </p></td>
         
       
         <h3 id="ondewo.s2t.TrainUserLanguageModelRequest" class="title-badge message">TrainUserLanguageModelRequest</h3>
-        <p><p>TrainUserLanguageModelRequest is used to request the training of a user-specific language model.</p></p>
+        <p>TrainUserLanguageModelRequest is used to request the training of a user-specific language model.</p>
 
         
           <table class="field-table">
@@ -3151,7 +3163,7 @@ takes longer to process!) </p></td>
         
       
         <h3 id="ondewo.s2t.TranscribeFileRequest" class="title-badge message">TranscribeFileRequest</h3>
-        <p><p>A request to transcribe an audio file</p></p>
+        <p>A request to transcribe an audio file</p>
 
         
           <table class="field-table">
@@ -3182,7 +3194,7 @@ takes longer to process!) </p></td>
         
       
         <h3 id="ondewo.s2t.TranscribeFileResponse" class="title-badge message">TranscribeFileResponse</h3>
-        <p><p>The response message for a transcribe file request</p></p>
+        <p>The response message for a transcribe file request</p>
 
         
           <table class="field-table">
@@ -3220,7 +3232,7 @@ takes longer to process!) </p></td>
         
       
         <h3 id="ondewo.s2t.TranscribeRequestConfig" class="title-badge message">TranscribeRequestConfig</h3>
-        <p><p>Configuration for a request to transcribe audio</p></p>
+        <p>Configuration for a request to transcribe audio</p>
 
         
           <table class="field-table">
@@ -3345,7 +3357,7 @@ The default value is None. </p></td>
         
       
         <h3 id="ondewo.s2t.TranscribeStreamRequest" class="title-badge message">TranscribeStreamRequest</h3>
-        <p><p>Request to transcribe an audio stream</p></p>
+        <p>Request to transcribe an audio stream</p>
 
         
           <table class="field-table">
@@ -3390,7 +3402,7 @@ The default value is None. </p></td>
         
       
         <h3 id="ondewo.s2t.TranscribeStreamResponse" class="title-badge message">TranscribeStreamResponse</h3>
-        <p><p>The response message of a stream transcription</p></p>
+        <p>The response message of a stream transcription</p>
 
         
           <table class="field-table">
@@ -3468,6 +3480,19 @@ differ. Always false otherwise. </p></td>
                 </tr>
               
                 <tr>
+                  <td>turn_decision</td>
+                  <td><a href="#ondewo.s2t.TurnDecision">TurnDecision</a></td>
+                  <td></td>
+                  <td><p>The server's decision about the caller's turn on this chunk. Sent only when the request set
+<code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended,
+and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation
+guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With
+non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send
+nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
+otherwise. </p></td>
+                </tr>
+              
+                <tr>
                   <td>config</td>
                   <td><a href="#ondewo.s2t.TranscribeRequestConfig">TranscribeRequestConfig</a></td>
                   <td></td>
@@ -3482,7 +3507,7 @@ differ. Always false otherwise. </p></td>
         
       
         <h3 id="ondewo.s2t.Transcription" class="title-badge message">Transcription</h3>
-        <p><p>The transcription message</p></p>
+        <p>The transcription message</p>
 
         
           <table class="field-table">
@@ -3528,7 +3553,7 @@ indicates an estimated greater likelihood that the recognized words are correct.
         
       
         <h3 id="ondewo.s2t.TranscriptionAlternative" class="title-badge message">TranscriptionAlternative</h3>
-        <p><p>The alternative transcription message</p></p>
+        <p>The alternative transcription message</p>
 
         
           <table class="field-table">
@@ -3567,7 +3592,7 @@ the word and alternative words. </p></td>
         
       
         <h3 id="ondewo.s2t.TranscriptionReturnOptions" class="title-badge message">TranscriptionReturnOptions</h3>
-        <p><p>Configuration of the return values of a transcribe request</p></p>
+        <p>Configuration of the return values of a transcribe request</p>
 
         
           <table class="field-table">
@@ -3645,6 +3670,73 @@ replaces every return option at once and must repeat this field, or the candidat
 stream. Defaults to false: no candidate is sent, exactly as before this field existed. </p></td>
                 </tr>
               
+                <tr>
+                  <td>return_turn_decisions</td>
+                  <td><a href="#bool">bool</a></td>
+                  <td></td>
+                  <td><p>Optional. Whether the server reports its turn decisions on a stream (see
+<code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and
+each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for
+diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
+<code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
+false: no decision is sent, exactly as before this field existed. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="ondewo.s2t.TurnDecision" class="title-badge message">TurnDecision</h3>
+        <p>TurnDecision is what the server decided about the caller's turn on one chunk of a stream (see <code>TranscribeStreamResponse.turn_decision</code>): why an utterance ended, or why it was kept open.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>outcome</td>
+                  <td><a href="#ondewo.s2t.TurnDecision.Outcome">TurnDecision.Outcome</a></td>
+                  <td></td>
+                  <td><p>What the server decided. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>turn_detector</td>
+                  <td><a href="#ondewo.s2t.TurnDecision.TurnDetector">TurnDecision.TurnDetector</a></td>
+                  <td></td>
+                  <td><p>The turn detector of the stream, also on outcomes it did not decide (e.g. <code>OUTCOME_SILENCE_LIMIT</code>). </p></td>
+                </tr>
+              
+                <tr>
+                  <td>end_of_turn_probability</td>
+                  <td><a href="#float">float</a></td>
+                  <td>optional</td>
+                  <td><p>The end-of-turn probability the turn detector gave on this chunk, 0 - 1. Unset when it gave none on this chunk:
+a chat LLM answers only yes or no, and <code>OUTCOME_NO_VERDICT</code>, <code>OUTCOME_DICTATION_GUARD</code> and
+a final the detector was not asked for carry none. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>end_of_turn_probability_threshold</td>
+                  <td><a href="#float">float</a></td>
+                  <td>optional</td>
+                  <td><p>The threshold <code>end_of_turn_probability</code> was compared with. Set exactly when the probability is. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>silence_seconds</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>Seconds from the end of the caller's speech, as the voice activity detection placed it, to the end of this
+chunk. 0 while the caller is still speaking (e.g. <code>OUTCOME_MAX_UTTERANCE_DURATION</code>). </p></td>
+                </tr>
+              
             </tbody>
           </table>
 
@@ -3653,7 +3745,7 @@ stream. Defaults to false: no candidate is sent, exactly as before this field ex
         
       
         <h3 id="ondewo.s2t.TurnDetectionChatLlmOptions" class="title-badge message">TurnDetectionChatLlmOptions</h3>
-        <p><p>TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts</p><p>below and the transcription of the turn, whether the caller has finished.</p></p>
+        <p>TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts below and the transcription of the turn, whether the caller has finished.</p>
 
         
           <table class="field-table">
@@ -3693,7 +3785,7 @@ configured values. A <code>model</code> starting with <code>pipecat-</code> or
         
       
         <h3 id="ondewo.s2t.TurnDetectionContextTurn" class="title-badge message">TurnDetectionContextTurn</h3>
-        <p><p>One turn of the conversation context of the turn detection, read only by</p><p><code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p></p>
+        <p>One turn of the conversation context of the turn detection, read only by <code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
 
         
           <table class="field-table">
@@ -3724,7 +3816,7 @@ configured values. A <code>model</code> starting with <code>pipecat-</code> or
         
       
         <h3 id="ondewo.s2t.TurnDetectionConversationContext" class="title-badge message">TurnDetectionConversationContext</h3>
-        <p><p>TurnDetectionConversationContext carries the latest turns of the conversation for</p><p><code>TurnDetectionEndOfUtteranceLlmOptions</code> (see</p><p><code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.</p></p>
+        <p>TurnDetectionConversationContext carries the latest turns of the conversation for <code>TurnDetectionEndOfUtteranceLlmOptions</code> (see <code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.</p>
 
         
           <table class="field-table">
@@ -3749,7 +3841,7 @@ the server appends itself. </p></td>
         
       
         <h3 id="ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions" class="title-badge message">TurnDetectionEndOfUtteranceLlmOptions</h3>
-        <p><p>TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g.</p><p><code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the</p><p>end-of-utterance token after the turn's transcription and, when</p><p><code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.</p></p>
+        <p>TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g. <code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the end-of-utterance token after the turn's transcription and, when <code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.</p>
 
         
           <table class="field-table">
@@ -3812,7 +3904,7 @@ deployment the probability reads 0, so every turn is judged not finished and wai
         
       
         <h3 id="ondewo.s2t.TurnDetectionHoldBand" class="title-badge message">TurnDetectionHoldBand</h3>
-        <p><p>One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p></p>
+        <p>One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
 
         
           <table class="field-table">
@@ -3844,7 +3936,7 @@ holds longer than <code>TurnDetectionOptions.incomplete_max_silence_seconds</cod
         
       
         <h3 id="ondewo.s2t.TurnDetectionHoldBands" class="title-badge message">TurnDetectionHoldBands</h3>
-        <p><p>TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other</p><p>detector reads them.</p></p>
+        <p>TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other detector reads them.</p>
 
         
           <table class="field-table">
@@ -3870,7 +3962,7 @@ decides the hold. A probability above every band is finished at once. </p></td>
         
       
         <h3 id="ondewo.s2t.TurnDetectionOndewoDeFusionOptions" class="title-badge message">TurnDetectionOndewoDeFusionOptions</h3>
-        <p><p>TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO</p><p>German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn</p><p>probability. The Triton heads, the text model's served name and the weights file are server settings.</p></p>
+        <p>TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn probability. The Triton heads, the text model's served name and the weights file are server settings.</p>
 
         
           <table class="field-table">
@@ -3904,7 +3996,7 @@ valid range: 0 - 1. Unset = the server's configured value, else the weights file
         
       
         <h3 id="ondewo.s2t.TurnDetectionOndewoDeOptions" class="title-badge message">TurnDetectionOndewoDeOptions</h3>
-        <p><p>TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges</p><p>the turn from its text and word timing and is served by vLLM.</p></p>
+        <p>TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges the turn from its text and word timing and is served by vLLM.</p>
 
         
           <table class="field-table">
@@ -3941,7 +4033,7 @@ configured value. </p></td>
         
       
         <h3 id="ondewo.s2t.TurnDetectionOptions" class="title-badge message">TurnDetectionOptions</h3>
-        <p><p>TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has</p><p>finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it</p><p>apply to every detector.</p></p><p><p>Precedence for every field: the request config's value</p><p>(<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value</p><p>(<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request</p><p>config chooses a different detector than the pipeline config, the request config's detector is used with only</p><p>its own fields: none of the pipeline config's detector fields carry over.</p></p>
+        <p>TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it apply to every detector.</p><p>Precedence for every field: the request config's value (<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value (<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request config chooses a different detector than the pipeline config, the request config's detector is used with only its own fields: none of the pipeline config's detector fields carry over.</p>
 
         
           <table class="field-table">
@@ -4099,7 +4191,7 @@ Triton, combined into one end-of-turn probability. </p></td>
         
       
         <h3 id="ondewo.s2t.TurnDetectionPipecatSmartTurnOptions" class="title-badge message">TurnDetectionPipecatSmartTurnOptions</h3>
-        <p><p>TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the</p><p>turn from the caller's audio alone and is served by Triton.</p></p><p><p>Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a></p></p>
+        <p>TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the turn from the caller's audio alone and is served by Triton.</p><p>Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a></p>
 
         
           <table class="field-table">
@@ -4171,7 +4263,7 @@ configured value. </p></td>
         
       
         <h3 id="ondewo.s2t.UtteranceDetectionOptions" class="title-badge message">UtteranceDetectionOptions</h3>
-        <p><p>Configuration of the options to detect utterances</p></p>
+        <p>Configuration of the options to detect utterances</p>
 
         
           <table class="field-table">
@@ -4238,7 +4330,7 @@ chunks. Unset: the pipeline's value, then the server setting. </p></td>
         
       
         <h3 id="ondewo.s2t.VoiceActivityDetection" class="title-badge message">VoiceActivityDetection</h3>
-        <p><p>VoiceActivityDetection contains information about voice activity detection settings.</p></p>
+        <p>VoiceActivityDetection contains information about voice activity detection settings.</p>
 
         
           <table class="field-table">
@@ -4311,7 +4403,7 @@ also be the active VAD. Leave unset to keep the behaviour of older configuration
         
       
         <h3 id="ondewo.s2t.Wav2Vec" class="title-badge message">Wav2Vec</h3>
-        <p><p>Wav2Vec contains information about the Wav2Vec model.</p></p>
+        <p>Wav2Vec contains information about the Wav2Vec model.</p>
 
         
           <table class="field-table">
@@ -4342,7 +4434,7 @@ also be the active VAD. Leave unset to keep the behaviour of older configuration
         
       
         <h3 id="ondewo.s2t.Wav2VecTriton" class="title-badge message">Wav2VecTriton</h3>
-        <p><p>Wav2VecTriton contains information about the Wav2Vec model using Triton.</p></p>
+        <p>Wav2VecTriton contains information about the Wav2Vec model using Triton.</p>
 
         
           <table class="field-table">
@@ -4401,7 +4493,7 @@ also be the active VAD. Leave unset to keep the behaviour of older configuration
         
       
         <h3 id="ondewo.s2t.WespeakerTsd" class="title-badge message">WespeakerTsd</h3>
-        <p><p>WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD)</p><p>model. Given a reference speaker embedding, it decides whether a newly detected utterance</p><p>was spoken by the same person, so that speech from a different speaker (e.g. background</p><p>noise, crosstalk, or a barge-in) can be rejected.</p></p><p><p>Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a></p></p>
+        <p>WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD) model. Given a reference speaker embedding, it decides whether a newly detected utterance was spoken by the same person, so that speech from a different speaker (e.g. background noise, crosstalk, or a barge-in) can be rejected.</p><p>Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a></p>
 
         
           <table class="field-table">
@@ -4474,7 +4566,7 @@ embedded. </p></td>
         
       
         <h3 id="ondewo.s2t.Whisper" class="title-badge message">Whisper</h3>
-        <p><p>Whisper contains information about the Whisper model.</p></p>
+        <p>Whisper contains information about the Whisper model.</p>
 
         
           <table class="field-table">
@@ -4519,7 +4611,7 @@ embedded. </p></td>
         
       
         <h3 id="ondewo.s2t.WhisperTriton" class="title-badge message">WhisperTriton</h3>
-        <p><p>WhisperTriton contains information about the Whisper model using Triton.</p></p>
+        <p>WhisperTriton contains information about the Whisper model using Triton.</p>
 
         
           <table class="field-table">
@@ -4592,7 +4684,7 @@ embedded. </p></td>
         
       
         <h3 id="ondewo.s2t.WordAlternative" class="title-badge message">WordAlternative</h3>
-        <p><p>The word alternative message</p></p>
+        <p>The word alternative message</p>
 
         
           <table class="field-table">
@@ -4623,7 +4715,7 @@ embedded. </p></td>
         
       
         <h3 id="ondewo.s2t.WordDetail" class="title-badge message">WordDetail</h3>
-        <p><p>WordDetail provides word-specific information for recognized words.</p></p>
+        <p>WordDetail provides word-specific information for recognized words.</p>
 
         
           <table class="field-table">
@@ -4770,7 +4862,7 @@ The accuracy of the time offset can vary, and this is an experimental feature. <
         </table>
       
         <h3 id="ondewo.s2t.ReasoningEffort" class="title-badge enum">ReasoningEffort</h3>
-        <p><p>Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.</p></p>
+        <p>Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
@@ -4811,7 +4903,7 @@ The accuracy of the time offset can vary, and this is an experimental feature. <
         </table>
       
         <h3 id="ondewo.s2t.ServiceTier" class="title-badge enum">ServiceTier</h3>
-        <p><p>Latency tier to use for processing an OpenAI request. Affects cost and throughput.</p></p>
+        <p>Latency tier to use for processing an OpenAI request. Affects cost and throughput.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
@@ -4858,7 +4950,7 @@ The accuracy of the time offset can vary, and this is an experimental feature. <
         </table>
       
         <h3 id="ondewo.s2t.TsdMethod" class="title-badge enum">TsdMethod</h3>
-        <p><p>TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a</p><p>newly detected utterance came from the main speaker of the call, so that speech from anyone</p><p>else (crosstalk, background speakers, barge-in) can be rejected.</p></p>
+        <p>TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a newly detected utterance came from the main speaker of the call, so that speech from anyone else (crosstalk, background speakers, barge-in) can be rejected.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
@@ -4899,8 +4991,147 @@ detecting speech. Available only when Pyannote is also the active VAD.</p></td>
           </tbody>
         </table>
       
+        <h3 id="ondewo.s2t.TurnDecision.Outcome" class="title-badge enum">TurnDecision.Outcome</h3>
+        <p>What the server decided.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>OUTCOME_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>Unspecified. Never sent.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_NOT_FINISHED</td>
+                <td>1</td>
+                <td><p>Not final: the turn detector judged the turn not finished. The utterance stays open until the caller speaks
+again or the silence reaches <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_NO_VERDICT</td>
+                <td>2</td>
+                <td><p>Not final: the turn detector gave no usable verdict (unreachable, too late or an unusable answer), which
+counts as not finished.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_DICTATION_GUARD</td>
+                <td>3</td>
+                <td><p>Not final: the text stops in the middle of a dictated value (a number, an IBAN, ...), so the turn counts as
+not finished without asking the turn detector.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_HOLD_UNCERTAIN</td>
+                <td>4</td>
+                <td><p>Not final: the turn detector judged the turn finished, but with a probability inside a hold band, so the
+utterance is held for the band's silence before it is committed.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_HOLD_MIN_DELAY</td>
+                <td>5</td>
+                <td><p>Not final: the turn detector judged the turn finished, committed only after the minimum endpointing delay of
+silence.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_FINISHED</td>
+                <td>6</td>
+                <td><p>Final: the turn detector judged the turn finished.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_HOLD_ELAPSED</td>
+                <td>7</td>
+                <td><p>Final: a hold (<code>OUTCOME_HOLD_UNCERTAIN</code>, <code>OUTCOME_HOLD_MIN_DELAY</code>) ran out in silence.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_SILENCE_LIMIT</td>
+                <td>8</td>
+                <td><p>Final: after a turn kept open as not finished, the silence reached
+<code>TurnDetectionOptions.incomplete_max_silence_seconds</code>.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_END_OF_SPEECH</td>
+                <td>9</td>
+                <td><p>Final: the voice activity detection found the end of speech (<code>min_duration_off</code> of silence) and no
+turn detector was asked: there is no turn detection on the stream (<code>turn_detector</code> is
+<code>TURN_DETECTOR_UNSPECIFIED</code>), or the audio after the last partial window was too short or too
+quiet to judge.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_MAX_UTTERANCE_DURATION</td>
+                <td>10</td>
+                <td><p>Final: the utterance reached the server's maximum utterance duration.</p></td>
+              </tr>
+            
+              <tr>
+                <td>OUTCOME_END_OF_STREAM</td>
+                <td>11</td>
+                <td><p>Final: the stream ended during the utterance.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="ondewo.s2t.TurnDecision.TurnDetector" class="title-badge enum">TurnDecision.TurnDetector</h3>
+        <p>The turn detector of the stream (the variant of <code>TurnDetectionOptions.oneof_turn_detector</code> in use).</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>TURN_DETECTOR_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>No turn detection on this stream.</p></td>
+              </tr>
+            
+              <tr>
+                <td>TURN_DETECTOR_CHAT_LLM</td>
+                <td>1</td>
+                <td><p><code>TurnDetectionOptions.turn_detection_chat_llm_options</code></p></td>
+              </tr>
+            
+              <tr>
+                <td>TURN_DETECTOR_END_OF_UTTERANCE_LLM</td>
+                <td>2</td>
+                <td><p><code>TurnDetectionOptions.turn_detection_end_of_utterance_llm_options</code></p></td>
+              </tr>
+            
+              <tr>
+                <td>TURN_DETECTOR_ONDEWO_DE</td>
+                <td>3</td>
+                <td><p><code>TurnDetectionOptions.turn_detection_ondewo_de_options</code></p></td>
+              </tr>
+            
+              <tr>
+                <td>TURN_DETECTOR_ONDEWO_DE_FUSION</td>
+                <td>4</td>
+                <td><p><code>TurnDetectionOptions.turn_detection_ondewo_de_fusion_options</code></p></td>
+              </tr>
+            
+              <tr>
+                <td>TURN_DETECTOR_PIPECAT_SMART_TURN</td>
+                <td>5</td>
+                <td><p><code>TurnDetectionOptions.turn_detection_pipecat_smart_turn_options</code></p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
         <h3 id="ondewo.s2t.TurnDetectionContextTurn.Role" class="title-badge enum">TurnDetectionContextTurn.Role</h3>
-        <p><p>Who spoke the turn.</p></p>
+        <p>Who spoke the turn.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
@@ -4930,7 +5161,7 @@ utterance.</p></td>
         </table>
       
         <h3 id="ondewo.s2t.VadMethod" class="title-badge enum">VadMethod</h3>
-        <p><p>VadMethod selects the model used to split the audio stream into utterances.</p></p>
+        <p>VadMethod selects the model used to split the audio stream into utterances.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
@@ -4960,7 +5191,7 @@ utterance.</p></td>
         </table>
       
         <h3 id="ondewo.s2t.Verbosity" class="title-badge enum">Verbosity</h3>
-        <p><p>Verbosity level for the response output.</p></p>
+        <p>Verbosity level for the response output.</p>
         <table class="enum-table">
           <thead>
             <tr><td>Name</td><td>Number</td><td>Description</td></tr>
