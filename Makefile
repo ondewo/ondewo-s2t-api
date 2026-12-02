@@ -15,7 +15,7 @@
 
 # MUST BE THE SAME AS API in Mayor and Minor Version Number
 # example: API 2.9.0 ---> Client 2.9.X
-ONDEWO_S2T_API_VERSION=7.6.0
+ONDEWO_S2T_API_VERSION=7.7.0
 
 # You need to setup an access token at https://github.com/settings/tokens - permissions are important
 GITHUB_GH_TOKEN?=ENTER_YOUR_TOKEN_HERE
@@ -57,6 +57,15 @@ install_precommit_hooks: ## Installs pre-commit hooks and sets them up for the r
 
 precommit_hooks_run_all_files: ## Runs all pre-commit hooks on all files and not just the changed ones
 	pre-commit run --all-file
+
+# protoc-gen-doc renders file, service, message and enum descriptions with `{{p .Description}}`, which starts a
+# new paragraph at EVERY newline: a description wrapped across source lines renders broken mid-sentence on the
+# published page. These descriptions keep one paragraph per source line (doc_rendering/README.md).
+doc_rendering_check: ## Check that every p-rendered proto description keeps one paragraph per source line
+	@python3 doc_rendering/reflow_proto_docs.py --check ondewo/s2t/*.proto
+
+doc_rendering_fix: ## Reflow the p-rendered proto descriptions to one paragraph per source line
+	@python3 doc_rendering/reflow_proto_docs.py ondewo/s2t/*.proto
 
 help: ## Print usage info about help targets
 	# (first comment after target starting with double hashes ##)
@@ -149,7 +158,7 @@ update_githubio:
 # bare form on 4.3. Nothing in this makefile is written to be parallel-safe, so it costs nothing.
 .NOTPARALLEL:
 
-release: create_release_branch create_release_tag build_and_release_to_github_via_docker  ## Automate the entire release process
+release: doc_rendering_check create_release_branch create_release_tag build_and_release_to_github_via_docker  ## Automate the entire release process
 	@echo "Release Finished"
 
 create_release_branch: ## Create Release Branch and push it to origin

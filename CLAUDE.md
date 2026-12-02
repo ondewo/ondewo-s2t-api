@@ -256,21 +256,29 @@ X" in a RELEASE.md unless stubs were actually regenerated.
 `master`, on pull requests targeting `master`, and on `workflow_dispatch`, and it regenerates and publishes
 `docs/`. A red run means the published API documentation stops tracking `ondewo/s2t/speech-to-text.proto`.
 
-The job `generate-doc` (runner `ubuntu-latest`) has exactly three steps:
+The job `generate-doc` (runner `ubuntu-latest`) has exactly four steps:
 
 1. `actions/checkout@v5`
-2. `ondewo/ondewo-protoc-gen-doc-action@master` — a **docker** action (`FROM pseudomuto/protoc-gen-doc`) whose
+2. `make doc_rendering_check` (the paragraph below)
+3. `ondewo/ondewo-protoc-gen-doc-action@master` — a **docker** action (`FROM pseudomuto/protoc-gen-doc`) whose
    `entrypoint.sh` runs, for each format in the default `html,md`:
    `protoc -I. -Igoogleapis --doc_opt=/resources/templates/<format>.tmpl,index.<format> --doc_out=docs
    $(find ondewo -name '*.proto' | sort)`, copying `/resources/html/style.css` into `docs/` for the `html` pass.
-3. `JamesIves/github-pages-deploy-action@v4` — `branch: master`, `folder: docs`, `target-folder: docs`, guarded
+4. `JamesIves/github-pages-deploy-action@v4` — `branch: master`, `folder: docs`, `target-folder: docs`, guarded
    by `if: ${{ !env.ACT }}`.
 
-**Never run step 3 locally — it pushes a commit to `master`** (the `Deploying to master from @
+**A file, service, message or enum description is one paragraph per source line.** protoc-gen-doc renders them
+with `{{p .Description}}`, which starts a new paragraph at every newline, so a description wrapped at 120
+characters is published broken mid-sentence (field, enum-value and method comments are inserted raw and wrap
+freely). `make doc_rendering_check` enforces it (step 2 above, so a broken page is never deployed, and the first
+prerequisite of `make release`), `make doc_rendering_fix` reflows; rules and the `&#10;` convention inside `<pre>`:
+`doc_rendering/README.md`. Its tests: `python3 -m pytest doc_rendering`.
+
+**Never run step 4 locally — it pushes a commit to `master`** (the `Deploying to master from @
 ondewo/ondewo-s2t-api@<sha> 🚀` commits in `git log`). `if: ${{ !env.ACT }}` exists so a `nektos/act` run skips
 it, and there is no other way to exercise it without publishing.
 
-**Reproducing step 2 locally — the exact commands, not an approximation.** Build the action image from its own
+**Reproducing step 3 locally — the exact commands, not an approximation.** Build the action image from its own
 `Dockerfile` (that is what `using: docker` does) and run its entrypoint with the action's _default_ inputs
 `html,md` and `index`, which the workflow relies on because it passes no `with:` block:
 
@@ -313,7 +321,7 @@ Sharp edges, each measured against this repo rather than assumed:
   byte-identical. Regeneration is currently a no-op. After any `.proto` change, expect CI to commit the
   regenerated documentation back to `master` — that is the deploy working, not someone hand-editing `docs/`.
 - **The deploy step carries no event guard**, so a `pull_request` run deploys too. A pull request from a
-  **fork** gets a read-only `GITHUB_TOKEN` and step 3 would fail there for a permission reason, not a
+  **fork** gets a read-only `GITHUB_TOKEN` and step 4 would fail there for a permission reason, not a
   documentation one.
 
 ## Other Sharp Edges
