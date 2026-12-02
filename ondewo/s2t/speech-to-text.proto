@@ -788,6 +788,10 @@ message AcousticModels {
     // Configuration for the Parakeet model.
     Parakeet parakeet = 10;
 
+    // Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type
+    // <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline.
+    NemotronStreaming nemotron_streaming = 11;
+
 }
 
 // <p>S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.</p>
@@ -1003,6 +1007,58 @@ message Parakeet {
 
     // Port number of triton inference server that serves the Parakeet model
     int64 triton_server_port = 5;
+
+}
+
+// <p>NemotronStreaming contains the configuration of native cache-aware streaming of nemotron-3.5-asr-streaming on Triton (acoustic model type <code>nemotron_streaming</code>): a stream keeps one Triton sequence per utterance open on the streaming model and sends every audio chunk to it once, instead of re-transcribing the growing utterance. The offline model serves everything else: the fallback when a sequence fails, the word timings of a final, and the non-streaming endpoints. Both models must be served by the same Triton inference server.</p>
+message NemotronStreaming {
+
+    // Name of the Triton streaming model (sequence batcher; inputs <code>audio_chunk</code>, <code>language</code>,
+    // <code>lookahead</code>, output <code>transcription</code>: the whole text of the sequence so far).
+    string triton_model_name = 1;
+
+    // Version of the Triton streaming model. Unset: &quot;1&quot;.
+    optional string triton_model_version = 2;
+
+    // Name of the Triton offline model, with the input and output contract of the Parakeet model.
+    string offline_triton_model_name = 3;
+
+    // Version of the Triton offline model. Unset: &quot;1&quot;.
+    optional string offline_triton_model_version = 4;
+
+    // Timeout in seconds for checking the status of both models at start-up. Unset: 2.
+    optional int64 check_status_timeout = 5;
+
+    // Host name of the triton inference server that serves both models
+    string triton_server_host = 6;
+
+    // Port number of the triton inference server that serves both models. Unset: 8001.
+    optional int64 triton_server_port = 7;
+
+    // Language prompt sent at the start of each sequence: a locale of the model (BCP-47, e.g. &apos;de-DE&apos;)
+    // or &apos;auto&apos;. Unset: &apos;de-DE&apos;.
+    optional string language = 8;
+
+    // Right context of the streaming model in 80 ms frames (0, 3, 6 or 13), sent at the start of each sequence.
+    // Unset: the default of the model.
+    optional int64 lookahead = 9;
+
+    // Where the word timings of a final come from: &apos;offline&apos; (one offline transcription of the utterance,
+    // run concurrently with the end of the sequence, only when the client asks for word timings) or
+    // &apos;none&apos; (no word timings). Unset: &apos;offline&apos;.
+    optional string word_timing = 10;
+
+    // Take the text of every final from the offline transcription too (one offline call per final, whether or not
+    // word timings are asked for). Defaults to false: the final is the text of the streaming model.
+    bool final_from_offline = 11;
+
+    // Emit a non-final transcription at most once per <code>transcribe_not_final_period_seconds</code> of audio.
+    // Defaults to false: a non-final transcription after every processed audio chunk whose text changed.
+    bool apply_transcribe_not_final_period = 12;
+
+    // Client timeout in seconds of one request to the streaming model; a timeout counts as a failure of the
+    // sequence (fallback to the offline model). Must be positive. Unset: 10.
+    optional float request_timeout_seconds = 13;
 
 }
 
