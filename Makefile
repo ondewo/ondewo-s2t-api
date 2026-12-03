@@ -199,6 +199,12 @@ unrelease: build_utils_docker_image unrelease_to_github_via_docker_image ## Undo
 # release <version> tells SKIP, INCOMPLETE and RELEASED apart (see the header of scripts/release_client.sh).
 CLIENTS := python nodejs typescript angular js cpp csharp go java php rust
 
+# How many client releases release_all_clients runs at the same time; 1 releases them one after the other.
+# Every client release builds docker images and compiles its code, so all of them at once overload the host.
+RELEASE_JOBS?=2
+# release_all_clients checks it before anything runs, since `xargs -P 0` would mean no limit at all.
+RELEASE_JOBS_CHECK=case "$(RELEASE_JOBS)" in ''|*[!0-9]*|0*) echo "ERROR: RELEASE_JOBS must be a positive integer (1, 2, ...), not '$(RELEASE_JOBS)' - nothing was released"; exit 1;; esac
+
 CLIENT_GIT_URL_PREFIX?=git@github.com:ondewo/ondewo-s2t-client-
 # The RELEASE.md a client's release slices its notes from (the js family keeps it in src/).
 CLIENT_RELEASE_MD=$(if $(filter nodejs typescript angular js,$(1)),src/RELEASE.md,RELEASE.md)
@@ -239,7 +245,8 @@ WITH_DEVOPS_ACCOUNTS=DEVOPS_ACCOUNT_GIT_URL="$(DEVOPS_ACCOUNT_GIT_URL)" scripts/
 run_client_script=$(if $(filter $(2),$(CLIENTS)),,$(error CLIENT='$(2)' is not one of: $(CLIENTS)))$(WITH_DEVOPS_ACCOUNTS) scripts/release_client.sh $(1) $(2) "$(CLIENT_GIT_URL_PREFIX)$(2).git" "$(call CLIENT_RELEASE_MD,$(2))" "$(call CLIENT_DISPLAY_NAME,$(2))" "$(ONDEWO_S2T_API_VERSION)" "$(ONDEWO_PROTO_COMPILER_VERSION)"
 preflight_client release_client: export RELEASE_NOTES_TEMPLATE=$(GENERIC_RELEASE_NOTES)
 
-release_all_clients: ## Preflight EVERY client, then release them IN PARALLEL; one failing client does not abort the others
+release_all_clients: ## Preflight EVERY client, then release them, at most RELEASE_JOBS (default 2) at a time; one failing client does not abort the others
+	@$(RELEASE_JOBS_CHECK)
 	@$(WITH_DEVOPS_ACCOUNTS) make --no-print-directory release_all_clients_after_preflight
 
 # preflight_all_clients is a PREREQUISITE: a single failing preflight stops the run before any client
@@ -248,16 +255,10 @@ release_all_clients: ## Preflight EVERY client, then release them IN PARALLEL; o
 # client); a half-finished earlier release is INCOMPLETE and a failure of this run FAILED - never SKIP.
 release_all_clients_after_preflight: preflight_all_clients
 	@umask 077; \
-	echo "Releasing all clients in parallel for ${ONDEWO_S2T_API_VERSION} ..."; \
+	$(RELEASE_JOBS_CHECK); \
+	echo "Releasing all clients for ${ONDEWO_S2T_API_VERSION}, at most ${RELEASE_JOBS} at a time ..."; \
 	rm -f .already_released_marker-* .incomplete_marker-* .client_status-*; \
-	for c in $(CLIENTS); do \
-		rm -f release_run_$$c.log; \
-		( if $(MAKE) --no-print-directory release_client CLIENT=$$c > release_run_$$c.log 2>&1; then \
-			if [ -f .already_released_marker-$$c ]; then echo SKIP > .client_status-$$c; else echo RELEASED > .client_status-$$c; fi; \
-		  elif [ -f .incomplete_marker-$$c ]; then echo INCOMPLETE > .client_status-$$c; \
-		  else echo FAILED > .client_status-$$c; fi ) & \
-	done; \
-	wait; \
+	printf '%s\n' $(CLIENTS) | xargs -P ${RELEASE_JOBS} -I{} $(MAKE) --no-print-directory release_client_job RELEASE_JOB_CLIENT={}; \
 	echo ""; echo "=============== CLIENT RELEASE SUMMARY (${ONDEWO_S2T_API_VERSION}) ==============="; \
 	failed=0; \
 	for c in $(CLIENTS); do \
@@ -269,6 +270,18 @@ release_all_clients_after_preflight: preflight_all_clients
 	rm -f .already_released_marker-* .incomplete_marker-* .client_status-*; \
 	if [ "$$failed" = 1 ]; then echo "RESULT: one or more clients FAILED or are INCOMPLETE (the others released independently)."; exit 1; fi; \
 	echo "RESULT: all clients released and verified, or already released and verified."
+
+# One job of release_all_clients_after_preflight: releases RELEASE_JOB_CLIENT into a fresh release_run_<client>.log and records RELEASED, SKIP, INCOMPLETE or FAILED in .client_status-<client>.
+# It always exits 0: an exit code of 255 would make xargs stop starting the remaining clients.
+release_client_job:
+	@echo "START: ${RELEASE_JOB_CLIENT} ($$(date +%T))"; \
+	rm -f release_run_${RELEASE_JOB_CLIENT}.log; \
+	if $(MAKE) --no-print-directory release_client CLIENT=${RELEASE_JOB_CLIENT} > release_run_${RELEASE_JOB_CLIENT}.log 2>&1; then \
+		if [ -f .already_released_marker-${RELEASE_JOB_CLIENT} ]; then s=SKIP; else s=RELEASED; fi; \
+	elif [ -f .incomplete_marker-${RELEASE_JOB_CLIENT} ]; then s=INCOMPLETE; \
+	else s=FAILED; fi; \
+	echo $$s > .client_status-${RELEASE_JOB_CLIENT}; \
+	echo "DONE: ${RELEASE_JOB_CLIENT}: $$s ($$(date +%T))"
 
 preflight_all_clients: ## Preflight every client serially; fails if ANY client fails, and then nothing is released
 	@$(WITH_DEVOPS_ACCOUNTS) make --no-print-directory preflight_all_clients_with_devops

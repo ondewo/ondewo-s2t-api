@@ -210,6 +210,7 @@ Invariants that were fixed here and must not regress:
   `tee` returns `tee`'s 0 and masks failures), and **marker files** (`.already_released_marker-<client>`,
   `.incomplete_marker-<client>`) tell SKIP and INCOMPLETE apart from a real FAILURE, because make flattens
   recipe exit codes to 2 and the code alone cannot tell them apart.
+- **Bounded parallelism:** `release_all_clients_after_preflight` feeds `CLIENTS` to `xargs -P $(RELEASE_JOBS) -I{} $(MAKE) release_client_job RELEASE_JOB_CLIENT={}` (`RELEASE_JOBS?=2`; `release_all_clients` checks it is a positive integer before the devops-accounts clone, and the release target checks again: `xargs -P 0` would mean unbounded; `RELEASE_JOBS=1` is sequential in `CLIENTS` order). `release_client_job` runs one `release_client` into `release_run_<client>.log`, writes `.client_status-<client>` and prints `START:`/`DONE:` lines; it **always exits 0**, because an exit code of 255 makes xargs stop starting the remaining clients. `scripts/release_client.sh` starts the client make without `MAKEFLAGS` and without every command-line variable, and no `ondewo-s2t-client-*` Makefile uses `RELEASE_JOBS` or `RELEASE_JOB_CLIENT` (checked: none of the 11). `TestBoundedParallelism` in `scripts/test_release_driver.py` measures the maximum concurrency with a stub per client release: 1/2/11 at `RELEASE_JOBS=1/2/11`.
 - **Every token-bearing recipe line is `@`-prefixed** so make never echoes a secret — `docker run -e <TOKEN>`,
   `echo $(TOKEN) | gh auth`. Credentials come from `scripts/with_devops_accounts.sh`: one devops-accounts clone
   per run in a private `mktemp -d` (never in this checkout), removed on every exit path; `--github-token` (this
@@ -217,7 +218,7 @@ Invariants that were fixed here and must not regress:
 
 `python3 scripts/test_release_driver.py` runs the real Makefile and driver against fake client and devops
 repositories (nothing is cloned from or published to anywhere) and is the fastest way to check a change to
-them. `make -n release_all_clients` prints only the wrapper line and clones nothing; dry-run the inner targets
+them. `make -n release_all_clients` prints only the `RELEASE_JOBS` check and the wrapper line and clones nothing; dry-run the inner targets
 (`release_all_clients_after_preflight`, `release_client CLIENT=<x>`) to see the steps.
 
 There are **no** `install_python_requirements`, `flake8` or `mypy` targets any more. They were removed because

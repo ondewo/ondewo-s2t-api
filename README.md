@@ -126,7 +126,7 @@ driver, `scripts/release_client.sh`:
 
 ```bash
 make preflight_all_clients                  # read-only: every client's preflight, serially
-make release_all_clients                    # preflight_all_clients, then all clients in parallel
+make release_all_clients                    # preflight_all_clients, then the clients, at most RELEASE_JOBS (default 2) at a time
 make preflight_client CLIENT=python         # one client's preflight (likewise preflight_<language>_client)
 make release_client CLIENT=python           # one client (likewise release_<language>_client)
 ```
@@ -138,9 +138,11 @@ What `release_all_clients` does:
    `DEVOPS_ACCOUNT_DIR`; every copy and the clone are deleted on every exit path, Ctrl-C included.
 2. Runs `preflight_all_clients`. **A single failing preflight stops the run before any client is
    released.**
-3. Releases the clients in parallel, each into a fresh `release_run_<language>.log`, and prints a
+3. Releases the clients, at most `RELEASE_JOBS` at a time (default 2; `make release_all_clients RELEASE_JOBS=1` releases one after the other), each into a fresh `release_run_<language>.log` with a `START:` and a `DONE:` line on the console, and prints a
    `RELEASED` / `SKIP` / `INCOMPLETE` / `FAILED` summary. One failing client does not abort the others;
    the run fails if any client is not `RELEASED` or `SKIP`.
+
+Every client release builds docker images and compiles its code, so all eleven at once overload the host. `RELEASE_JOBS` must be a positive integer; anything else stops `release_all_clients` before step 1.
 
 For every client, in preflight and release alike, the driver clones the client, inserts the generated
 release notes into its `RELEASE.md` (`src/RELEASE.md` for nodejs, typescript, angular and js) unless it
