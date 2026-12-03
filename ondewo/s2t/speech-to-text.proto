@@ -170,7 +170,11 @@ message TranscribeRequestConfig {
         TranscriptionReturnOptions return_options = 8;
     }
 
-    // Optional. Specify language of transcription to return
+    // Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the
+    // audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such
+    // as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every
+    // transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline.
+    // A language the acoustic model does not support is refused (INVALID_ARGUMENT).
     optional string language = 9;
 
     // Optional. Specify task of s2t model, e.g. &apos;transcribe&apos; and &apos;translate&apos;
@@ -212,6 +216,16 @@ message TranscribeRequestConfig {
     // Optional. Defines the cloud provider&apos;s specific configuration for using speech to text cloud services.
     // The default value is None.
     optional S2tCloudProviderConfig s2t_cloud_provider_config = 12;
+
+    // Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets
+    // the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more
+    // accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and
+    // type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports
+    // 0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline.
+    // A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is
+    // refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>,
+    // the cadence at which the server processes the audio of a stream.
+    optional int64 acoustic_model_lookahead = 20;
 
 }
 
@@ -451,6 +465,13 @@ message Transcription {
 
     // List of alternative transcriptions, confidence scores, words timings and alternative words
     repeated TranscriptionAlternative alternatives = 4;
+
+    // The language the acoustic model detected in the audio of this transcription, as a locale such as
+    // &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with
+    // <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it
+    // finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in
+    // a non-final transcription) or does not detect languages.
+    string detected_language = 20;
 
 }
 
@@ -1109,7 +1130,8 @@ message Parakeet {
 message NemotronStreaming {
 
     // Name of the Triton streaming model (sequence batcher; inputs <code>audio_chunk</code>, <code>language</code>,
-    // <code>lookahead</code>, output <code>transcription</code>: the whole text of the sequence so far).
+    // <code>lookahead</code>, output <code>transcription</code>: the whole text of the sequence so far, and
+    // optionally <code>detected_language</code>).
     string triton_model_name = 1;
 
     // Version of the Triton streaming model. Unset: &quot;1&quot;.
@@ -1131,11 +1153,13 @@ message NemotronStreaming {
     optional int64 triton_server_port = 7;
 
     // Language prompt sent at the start of each sequence: a locale of the model (BCP-47, e.g. &apos;de-DE&apos;)
-    // or &apos;auto&apos;. Unset: &apos;de-DE&apos;.
+    // or &apos;auto&apos;. Unset: &apos;de-DE&apos;. A request overrides it with
+    // <code>TranscribeRequestConfig.language</code>.
     optional string language = 8;
 
-    // Right context of the streaming model in 80 ms frames (0, 3, 6 or 13), sent at the start of each sequence.
-    // Unset: the default of the model.
+    // Right context of the streaming model in 80 ms frames (0, 1, 3, 6 or 13; chunks of 80, 160, 320, 560 or
+    // 1120 ms), sent at the start of each sequence. Unset: the default of the model. A request overrides it with
+    // <code>TranscribeRequestConfig.acoustic_model_lookahead</code>.
     optional int64 lookahead = 9;
 
     // Where the word timings of a final come from: &apos;offline&apos; (one offline transcription of the utterance,
