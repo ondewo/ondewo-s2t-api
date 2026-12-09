@@ -170,7 +170,11 @@ message TranscribeRequestConfig {
         TranscriptionReturnOptions return_options = 8;
     }
 
-    // Optional. Specify language of transcription to return
+    // Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the
+    // audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such
+    // as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every
+    // transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline.
+    // A language the acoustic model does not support is refused (INVALID_ARGUMENT).
     optional string language = 9;
 
     // Optional. Specify task of s2t model, e.g. &apos;transcribe&apos; and &apos;translate&apos;
@@ -212,6 +216,16 @@ message TranscribeRequestConfig {
     // Optional. Defines the cloud provider&apos;s specific configuration for using speech to text cloud services.
     // The default value is None.
     optional S2tCloudProviderConfig s2t_cloud_provider_config = 12;
+
+    // Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets
+    // the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more
+    // accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and
+    // type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports
+    // 0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline.
+    // A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is
+    // refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>,
+    // the cadence at which the server processes the audio of a stream.
+    optional int64 acoustic_model_lookahead = 20;
 
 }
 
@@ -366,6 +380,18 @@ message TranscriptionReturnOptions {
     // false: no decision is sent, exactly as before this field existed.
     bool return_turn_decisions = 10;
 
+    // Optional. Whether the server reports what each of its processing steps measured and decided
+    // (<code>ProcessingMetrics</code>): audio pre-processing, voice activity detection, acoustic model calls, word
+    // timing, turn detection, target speaker detection, post-processing and the response itself, each with its
+    // latency, its score and threshold where the component has one, and its decision. Used in TranscribeStream
+    // (<code>TranscribeStreamResponse.processing_metrics</code>) and TranscribeFile
+    // (<code>TranscribeFileResponse.processing_metrics</code>). Meant for diagnosis and benchmarks; the server measures
+    // with timers only and makes no extra model call for it. Fixed per stream like
+    // <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return
+    // option at once and must repeat this field. Defaults to false: no metrics are collected or sent, exactly as
+    // before this field existed. (Field 10 is <code>return_turn_decisions</code> of ondewo-s2t-api 7.7.0.)
+    bool return_processing_metrics = 11;
+
 }
 
 // Configuration of the options to detect utterances
@@ -447,6 +473,13 @@ message Transcription {
 
     // List of alternative transcriptions, confidence scores, words timings and alternative words
     repeated TranscriptionAlternative alternatives = 4;
+
+    // The language the acoustic model detected in the audio of this transcription, as a locale such as
+    // &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with
+    // <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it
+    // finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in
+    // a non-final transcription) or does not detect languages.
+    string detected_language = 20;
 
 }
 
@@ -566,6 +599,15 @@ message TranscribeStreamResponse {
     // nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
     // otherwise.
     TurnDecision turn_decision = 10;
+
+    // What the server's processing steps measured and decided for this response. Sent only when the request set
+    // <code>TranscriptionReturnOptions.return_processing_metrics</code>, on every response of the stream. A non-final
+    // response carries the steps recorded since the previous response; a final carries every step of its utterance,
+    // i.e. every step since the previous final, including those already sent on the utterance's non-final responses,
+    // so a final alone describes its utterance completely. Steps of chunks that sent no response (silence between
+    // utterances, a buffered chunk) are carried by the next response. Unset otherwise. (Field 10 is
+    // <code>turn_decision</code> of ondewo-s2t-api 7.7.0.)
+    ProcessingMetrics processing_metrics = 11;
 
     // The configuration to override the default configuration
     oneof oneof_config {
@@ -698,6 +740,75 @@ message TranscribeFileResponse {
 
     // id of the transcribed audio file
     string audio_uuid = 3;
+
+    // What the server's processing steps measured and decided for this file: every step of the request. Sent only
+    // when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>; unset otherwise.
+    ProcessingMetrics processing_metrics = 4;
+
+}
+
+/////////////////////////
+// PROCESSING METRICS  //
+/////////////////////////
+
+// ProcessingMetrics are the measurements and decisions of the server's processing steps for one response (<code>TranscribeStreamResponse.processing_metrics</code>, <code>TranscribeFileResponse.processing_metrics</code>), requested with <code>TranscriptionReturnOptions.return_processing_metrics</code>. Each step is one call of one component, in the order the server ran them. The server collects them with timers only, at no extra model call.
+message ProcessingMetrics {
+
+    // The steps, in the order they started. Which steps a response carries: see the field that holds this message.
+    repeated ProcessingStep steps = 1;
+
+    // Steps recorded but not sent, because the steps of one utterance exceeded the server's cap (the oldest ones are
+    // dropped first, e.g. voice activity searches of a long silence). 0 normally.
+    int32 dropped_steps = 2;
+
+    // Seconds of audio the server had received when it built this response (TranscribeFile: the file's duration).
+    double audio_received_seconds = 3;
+
+    // Seconds since the request started (the stream's first request, or the file request) when the server built
+    // this response. For a client that streams in real time, <code>elapsed_seconds - audio_received_seconds</code> is
+    // how far the server lags behind the audio.
+    double elapsed_seconds = 4;
+
+}
+
+// ProcessingStep is one call of one processing component of the server: what it took, what it scored and what it decided. The component and step names and the decision values are listed in the ondewo-s2t documentation (<code>docs/PROCESSING_METRICS.md</code>); a newer server may add names, so a client must accept unknown ones.
+message ProcessingStep {
+
+    // The component, e.g. <code>preprocessing</code>, <code>vad</code>, <code>acoustic_model</code>,
+    // <code>word_timing</code>, <code>turn_detection</code>, <code>target_speaker_detection</code>,
+    // <code>postprocessing</code>, <code>utterance</code>, <code>response</code>.
+    string component = 1;
+
+    // The step within the component, e.g. <code>end_search</code> of <code>vad</code>, <code>partial</code> or
+    // <code>final</code> of <code>acoustic_model</code>, <code>verdict</code> of <code>turn_detection</code>.
+    string step = 2;
+
+    // Seconds of audio of the stream the server had processed when the step ran (the end of the newest processed
+    // chunk; TranscribeFile: the file's duration).
+    double stream_time_seconds = 3;
+
+    // When the step started, in seconds since the request started.
+    double start_seconds = 4;
+
+    // How long the step took, in milliseconds (wall clock, including waiting for a remote model).
+    double duration_ms = 5;
+
+    // The component's score where it has one: the end-of-turn probability of a turn detector, the speaker
+    // similarity of target speaker detection, the confidence of an acoustic model that returns one. Unset otherwise.
+    optional double score = 6;
+
+    // The threshold the score was compared with, where the decision is a threshold on the score. Unset otherwise.
+    optional double threshold = 7;
+
+    // What the step decided, e.g. <code>found</code> / <code>not_found</code> (voice activity detection),
+    // <code>finished</code> / <code>not_finished</code> (turn detection), <code>accepted</code> /
+    // <code>rejected</code> (target speaker detection), <code>changed</code> / <code>unchanged</code>
+    // (post-processing). Empty for a step that only measures.
+    string decision = 8;
+
+    // Further measurements of the step as text, e.g. <code>audio_seconds</code>, <code>model</code>,
+    // <code>boundary_seconds</code>. Never the transcription or any other content of the caller's speech.
+    map<string, string> details = 9;
 
 }
 
@@ -900,6 +1011,10 @@ message AcousticModels {
 
     // Configuration for the Parakeet model.
     Parakeet parakeet = 10;
+
+    // Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type
+    // <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline.
+    NemotronStreaming nemotron_streaming = 11;
 
 }
 
@@ -1116,6 +1231,61 @@ message Parakeet {
 
     // Port number of triton inference server that serves the Parakeet model
     int64 triton_server_port = 5;
+
+}
+
+// NemotronStreaming contains the configuration of native cache-aware streaming of nemotron-3.5-asr-streaming on Triton (acoustic model type <code>nemotron_streaming</code>): a stream keeps one Triton sequence per utterance open on the streaming model and sends every audio chunk to it once, instead of re-transcribing the growing utterance. The offline model serves everything else: the fallback when a sequence fails, the word timings of a final, and the non-streaming endpoints. Both models must be served by the same Triton inference server.
+message NemotronStreaming {
+
+    // Name of the Triton streaming model (sequence batcher; inputs <code>audio_chunk</code>, <code>language</code>,
+    // <code>lookahead</code>, output <code>transcription</code>: the whole text of the sequence so far, and
+    // optionally <code>detected_language</code>).
+    string triton_model_name = 1;
+
+    // Version of the Triton streaming model. Unset: &quot;1&quot;.
+    optional string triton_model_version = 2;
+
+    // Name of the Triton offline model, with the input and output contract of the Parakeet model.
+    string offline_triton_model_name = 3;
+
+    // Version of the Triton offline model. Unset: &quot;1&quot;.
+    optional string offline_triton_model_version = 4;
+
+    // Timeout in seconds for checking the status of both models at start-up. Unset: 2.
+    optional int64 check_status_timeout = 5;
+
+    // Host name of the triton inference server that serves both models
+    string triton_server_host = 6;
+
+    // Port number of the triton inference server that serves both models. Unset: 8001.
+    optional int64 triton_server_port = 7;
+
+    // Language prompt sent at the start of each sequence: a locale of the model (BCP-47, e.g. &apos;de-DE&apos;)
+    // or &apos;auto&apos;. Unset: &apos;de-DE&apos;. A request overrides it with
+    // <code>TranscribeRequestConfig.language</code>.
+    optional string language = 8;
+
+    // Right context of the streaming model in 80 ms frames (0, 1, 3, 6 or 13; chunks of 80, 160, 320, 560 or
+    // 1120 ms), sent at the start of each sequence. Unset: the default of the model. A request overrides it with
+    // <code>TranscribeRequestConfig.acoustic_model_lookahead</code>.
+    optional int64 lookahead = 9;
+
+    // Where the word timings of a final come from: &apos;offline&apos; (one offline transcription of the utterance,
+    // run concurrently with the end of the sequence, only when the client asks for word timings) or
+    // &apos;none&apos; (no word timings). Unset: &apos;offline&apos;.
+    optional string word_timing = 10;
+
+    // Take the text of every final from the offline transcription too (one offline call per final, whether or not
+    // word timings are asked for). Defaults to false: the final is the text of the streaming model.
+    bool final_from_offline = 11;
+
+    // Emit a non-final transcription at most once per <code>transcribe_not_final_period_seconds</code> of audio.
+    // Defaults to false: a non-final transcription after every processed audio chunk whose text changed.
+    bool apply_transcribe_not_final_period = 12;
+
+    // Client timeout in seconds of one request to the streaming model; a timeout counts as a failure of the
+    // sequence (fallback to the offline model). Must be positive. Unset: 10.
+    optional float request_timeout_seconds = 13;
 
 }
 

@@ -82,6 +82,15 @@ response with `turn_decision` set; a 7.6.0 client ignores the field.
   them one non-final response carrying the current text. A hint, not a commit: the final still follows (or the
   utterance continues) and may differ. Opt in with `TranscriptionReturnOptions.return_end_of_speech_candidate`,
   fixed per stream like `return_start_of_speech` (a mid-stream `return_options` block must repeat it).
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Per-request lookahead of a streaming acoustic model:
+  `TranscribeRequestConfig.acoustic_model_lookahead` (field 20) is its right attention context in encoder frames,
+  which sets its chunk size and latency. nemotron-3.5-asr-streaming (80 ms frames) supports 0 (80 ms), 1 (160 ms),
+  3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the pipeline's; an unsupported value, or any value for an acoustic
+  model without a lookahead, is refused with INVALID_ARGUMENT. `NemotronStreaming.lookahead` now lists 1 as well.
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Language detection: `TranscribeRequestConfig.language`
+  takes `auto` for nemotron-3.5-asr-streaming (besides its locales), and `Transcription.detected_language` (field 20)
+  returns the locale the acoustic model detected (the language tag nemotron emits after a sentence's terminal
+  punctuation), in the transcriptions of `TranscribeStreamResponse` and `TranscribeFileResponse`; empty when none.
 
 ### Breaking Changes
 
