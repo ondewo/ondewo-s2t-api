@@ -65,11 +65,17 @@
     - [Transcription](#ondewo.s2t.Transcription)
     - [TranscriptionAlternative](#ondewo.s2t.TranscriptionAlternative)
     - [TranscriptionReturnOptions](#ondewo.s2t.TranscriptionReturnOptions)
+    - [TurnDecision](#ondewo.s2t.TurnDecision)
+    - [TurnDetectionChatLlmOptions](#ondewo.s2t.TurnDetectionChatLlmOptions)
     - [TurnDetectionContextTurn](#ondewo.s2t.TurnDetectionContextTurn)
     - [TurnDetectionConversationContext](#ondewo.s2t.TurnDetectionConversationContext)
+    - [TurnDetectionEndOfUtteranceLlmOptions](#ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions)
     - [TurnDetectionHoldBand](#ondewo.s2t.TurnDetectionHoldBand)
     - [TurnDetectionHoldBands](#ondewo.s2t.TurnDetectionHoldBands)
+    - [TurnDetectionOndewoDeFusionOptions](#ondewo.s2t.TurnDetectionOndewoDeFusionOptions)
+    - [TurnDetectionOndewoDeOptions](#ondewo.s2t.TurnDetectionOndewoDeOptions)
     - [TurnDetectionOptions](#ondewo.s2t.TurnDetectionOptions)
+    - [TurnDetectionPipecatSmartTurnOptions](#ondewo.s2t.TurnDetectionPipecatSmartTurnOptions)
     - [UtteranceDetectionOptions](#ondewo.s2t.UtteranceDetectionOptions)
     - [VoiceActivityDetection](#ondewo.s2t.VoiceActivityDetection)
     - [Wav2Vec](#ondewo.s2t.Wav2Vec)
@@ -85,6 +91,8 @@
     - [ReasoningEffort](#ondewo.s2t.ReasoningEffort)
     - [ServiceTier](#ondewo.s2t.ServiceTier)
     - [TsdMethod](#ondewo.s2t.TsdMethod)
+    - [TurnDecision.Outcome](#ondewo.s2t.TurnDecision.Outcome)
+    - [TurnDecision.TurnDetector](#ondewo.s2t.TurnDecision.TurnDetector)
     - [TurnDetectionContextTurn.Role](#ondewo.s2t.TurnDetectionContextTurn.Role)
     - [VadMethod](#ondewo.s2t.VadMethod)
     - [Verbosity](#ondewo.s2t.Verbosity)
@@ -105,7 +113,7 @@
 <a name="ondewo.s2t.AcousticModels"></a>
 
 ### AcousticModels
-<p>AcousticModels contains information about different types of acoustic models.</p>
+AcousticModels contains information about different types of acoustic models.
 
 
 | Field | Type | Label | Description |
@@ -129,7 +137,7 @@
 <a name="ondewo.s2t.AddDataToUserLanguageModelRequest"></a>
 
 ### AddDataToUserLanguageModelRequest
-<p>AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.</p>
+AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -145,7 +153,7 @@
 <a name="ondewo.s2t.CkptFile"></a>
 
 ### CkptFile
-<p>CkptFile contains information about checkpoint files.</p>
+CkptFile contains information about checkpoint files.
 
 
 | Field | Type | Label | Description |
@@ -160,7 +168,7 @@
 <a name="ondewo.s2t.CreateUserLanguageModelRequest"></a>
 
 ### CreateUserLanguageModelRequest
-<p>CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.</p>
+CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -175,7 +183,7 @@
 <a name="ondewo.s2t.DeleteUserLanguageModelRequest"></a>
 
 ### DeleteUserLanguageModelRequest
-<p>DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.</p>
+DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -190,7 +198,7 @@
 <a name="ondewo.s2t.LanguageModelPipelineId"></a>
 
 ### LanguageModelPipelineId
-<p>LanguageModelPipelineId contains information about a pipeline and its available language models.</p>
+LanguageModelPipelineId contains information about a pipeline and its available language models.
 
 
 | Field | Type | Label | Description |
@@ -206,7 +214,7 @@
 <a name="ondewo.s2t.LanguageModels"></a>
 
 ### LanguageModels
-<p>LanguageModels contains information about language models.</p>
+LanguageModels contains information about language models.
 
 
 | Field | Type | Label | Description |
@@ -225,7 +233,7 @@
 <a name="ondewo.s2t.ListS2tDomainsRequest"></a>
 
 ### ListS2tDomainsRequest
-<p>Request message to list available domains. Optionally also filters can be set.</p>
+Request message to list available domains. Optionally also filters can be set.
 
 
 | Field | Type | Label | Description |
@@ -241,7 +249,7 @@
 <a name="ondewo.s2t.ListS2tDomainsResponse"></a>
 
 ### ListS2tDomainsResponse
-<p>Response message to list available domains</p>
+Response message to list available domains
 
 
 | Field | Type | Label | Description |
@@ -256,7 +264,7 @@
 <a name="ondewo.s2t.ListS2tLanguageModelsRequest"></a>
 
 ### ListS2tLanguageModelsRequest
-<p>ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.</p>
+ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.
 
 
 | Field | Type | Label | Description |
@@ -271,7 +279,7 @@
 <a name="ondewo.s2t.ListS2tLanguageModelsResponse"></a>
 
 ### ListS2tLanguageModelsResponse
-<p>ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.</p>
+ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.
 
 
 | Field | Type | Label | Description |
@@ -286,7 +294,7 @@
 <a name="ondewo.s2t.ListS2tLanguagesRequest"></a>
 
 ### ListS2tLanguagesRequest
-<p>ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.</p>
+ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.
 
 
 | Field | Type | Label | Description |
@@ -302,7 +310,7 @@
 <a name="ondewo.s2t.ListS2tLanguagesResponse"></a>
 
 ### ListS2tLanguagesResponse
-<p>Response message to list available languages</p>
+Response message to list available languages
 
 
 | Field | Type | Label | Description |
@@ -317,8 +325,9 @@
 <a name="ondewo.s2t.ListS2tNormalizationPipelinesRequest"></a>
 
 ### ListS2tNormalizationPipelinesRequest
-<p>The request message for <code>ListS2tNormalizationPipelines</code>.</p>
-<p>Filter pipelines by attributes in request.</p>
+The request message for <code>ListS2tNormalizationPipelines</code>.
+
+Filter pipelines by attributes in request.
 
 
 | Field | Type | Label | Description |
@@ -333,7 +342,7 @@
 <a name="ondewo.s2t.ListS2tNormalizationPipelinesResponse"></a>
 
 ### ListS2tNormalizationPipelinesResponse
-<p>The response message for <code>ListS2tNormalizationPipelines</code>.</p>
+The response message for <code>ListS2tNormalizationPipelines</code>.
 
 
 | Field | Type | Label | Description |
@@ -348,7 +357,7 @@
 <a name="ondewo.s2t.ListS2tPipelinesRequest"></a>
 
 ### ListS2tPipelinesRequest
-<p>Request to list all speech-to-text pipelines. Optionally also filter criteria can be set</p>
+Request to list all speech-to-text pipelines. Optionally also filter criteria can be set
 
 
 | Field | Type | Label | Description |
@@ -366,7 +375,7 @@
 <a name="ondewo.s2t.ListS2tPipelinesResponse"></a>
 
 ### ListS2tPipelinesResponse
-<p>ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.</p>
+ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.
 
 
 | Field | Type | Label | Description |
@@ -381,7 +390,7 @@
 <a name="ondewo.s2t.Logging"></a>
 
 ### Logging
-<p>Logging contains configuration for logging.</p>
+Logging contains configuration for logging.
 
 
 | Field | Type | Label | Description |
@@ -397,7 +406,7 @@
 <a name="ondewo.s2t.OpenaiLlmOptions"></a>
 
 ### OpenaiLlmOptions
-<p>Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.</p>
+Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -477,7 +486,7 @@
 <a name="ondewo.s2t.Parakeet"></a>
 
 ### Parakeet
-<p>Parakeet contains information about the Parakeet model.</p>
+Parakeet contains information about the Parakeet model.
 
 
 | Field | Type | Label | Description |
@@ -496,7 +505,7 @@
 <a name="ondewo.s2t.PostProcessing"></a>
 
 ### PostProcessing
-<p>PostProcessing contains the configuration for post-processing.</p>
+PostProcessing contains the configuration for post-processing.
 
 
 | Field | Type | Label | Description |
@@ -512,7 +521,7 @@
 <a name="ondewo.s2t.PostProcessingOptions"></a>
 
 ### PostProcessingOptions
-<p>Configuration of the post-processing options</p>
+Configuration of the post-processing options
 
 
 | Field | Type | Label | Description |
@@ -530,7 +539,7 @@
 <a name="ondewo.s2t.PostProcessors"></a>
 
 ### PostProcessors
-<p>PostProcessors contains configurations for post-processors.</p>
+PostProcessors contains configurations for post-processors.
 
 
 | Field | Type | Label | Description |
@@ -547,7 +556,7 @@
 <a name="ondewo.s2t.PtFiles"></a>
 
 ### PtFiles
-<p>PtFiles contains information about PT files.</p>
+PtFiles contains information about PT files.
 
 
 | Field | Type | Label | Description |
@@ -563,8 +572,9 @@
 <a name="ondewo.s2t.Pyannote"></a>
 
 ### Pyannote
-<p>Pyannote contains configuration for the Pyannote voice activity detection model.</p>
-<p>Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a></p>
+Pyannote contains configuration for the Pyannote voice activity detection model.
+
+Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a>
 
 
 | Field | Type | Label | Description |
@@ -584,7 +594,7 @@
 <a name="ondewo.s2t.S2tCloudProviderConfig"></a>
 
 ### S2tCloudProviderConfig
-<p>Configuration for cloud provider settings for Speech-to-Text (S2T).</p>
+Configuration for cloud provider settings for Speech-to-Text (S2T).
 
 
 | Field | Type | Label | Description |
@@ -602,7 +612,7 @@
 <a name="ondewo.s2t.S2tCloudProviderConfigAmazon"></a>
 
 ### S2tCloudProviderConfigAmazon
-<p>Configuration details specific to the Amazon web service speech-to-text provider.</p>
+Configuration details specific to the Amazon web service speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -620,7 +630,7 @@
 <a name="ondewo.s2t.S2tCloudProviderConfigDeepgram"></a>
 
 ### S2tCloudProviderConfigDeepgram
-<p>Configuration details specific to the Deepgram speech-to-text provider.</p>
+Configuration details specific to the Deepgram speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -639,7 +649,7 @@
 <a name="ondewo.s2t.S2tCloudProviderConfigGoogle"></a>
 
 ### S2tCloudProviderConfigGoogle
-<p>Configuration details specific to the Google speech-to-text provider.</p>
+Configuration details specific to the Google speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -658,7 +668,7 @@
 <a name="ondewo.s2t.S2tCloudProviderConfigMicrosoft"></a>
 
 ### S2tCloudProviderConfigMicrosoft
-<p>Configuration details specific to the Microsoft Azure speech-to-text provider.</p>
+Configuration details specific to the Microsoft Azure speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -674,7 +684,7 @@
 <a name="ondewo.s2t.S2tCloudServiceAmazon"></a>
 
 ### S2tCloudServiceAmazon
-<p>S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.</p>
+S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -694,7 +704,7 @@
 <a name="ondewo.s2t.S2tCloudServiceDeepgram"></a>
 
 ### S2tCloudServiceDeepgram
-<p>S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.</p>
+S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -715,7 +725,7 @@
 <a name="ondewo.s2t.S2tCloudServiceGoogle"></a>
 
 ### S2tCloudServiceGoogle
-<p>S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.</p>
+S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -736,7 +746,7 @@
 <a name="ondewo.s2t.S2tCloudServiceMicrosoft"></a>
 
 ### S2tCloudServiceMicrosoft
-<p>S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.</p>
+S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -753,7 +763,7 @@
 <a name="ondewo.s2t.S2tDescription"></a>
 
 ### S2tDescription
-<p>S2tDescription contains descriptive information about the speech-to-text pipeline.</p>
+S2tDescription contains descriptive information about the speech-to-text pipeline.
 
 
 | Field | Type | Label | Description |
@@ -771,7 +781,7 @@
 <a name="ondewo.s2t.S2tGetServiceInfoResponse"></a>
 
 ### S2tGetServiceInfoResponse
-<p>S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.</p>
+S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.
 
 
 | Field | Type | Label | Description |
@@ -786,7 +796,7 @@
 <a name="ondewo.s2t.S2tInference"></a>
 
 ### S2tInference
-<p>S2tInference contains information about inference models used in the speech-to-text pipeline.</p>
+S2tInference contains information about inference models used in the speech-to-text pipeline.
 
 
 | Field | Type | Label | Description |
@@ -803,7 +813,7 @@
 <a name="ondewo.s2t.S2tLlmPostProcessing"></a>
 
 ### S2tLlmPostProcessing
-<p>S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.</p>
+S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.
 
 
 | Field | Type | Label | Description |
@@ -829,7 +839,7 @@
 <a name="ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions"></a>
 
 ### S2tLlmPostProcessingInverseNormalizationOptions
-<p>Configuration of the options to inverse-normalization task in LLM post-processing.</p>
+Configuration of the options to inverse-normalization task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -850,7 +860,7 @@
 <a name="ondewo.s2t.S2tLlmPostProcessingNormalizationOptions"></a>
 
 ### S2tLlmPostProcessingNormalizationOptions
-<p>Configuration of the options to normalization task in LLM post-processing.</p>
+Configuration of the options to normalization task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -871,9 +881,7 @@
 <a name="ondewo.s2t.S2tLlmPostProcessingSubTaskOptions"></a>
 
 ### S2tLlmPostProcessingSubTaskOptions
-<p>Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number,
-date and time, credit card number, social security number, time zone).
-Used by both normalization and inverse-normalization tasks.</p>
+Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number, date and time, credit card number, social security number, time zone). Used by both normalization and inverse-normalization tasks.
 
 
 | Field | Type | Label | Description |
@@ -889,7 +897,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tLlmPostProcessingSummarizationOptions"></a>
 
 ### S2tLlmPostProcessingSummarizationOptions
-<p>Configuration of the options to summarization task in LLM post-processing.</p>
+Configuration of the options to summarization task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -907,7 +915,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tLlmPostProcessingTranslationOptions"></a>
 
 ### S2tLlmPostProcessingTranslationOptions
-<p>Configuration of the options to translation task in LLM post-processing.</p>
+Configuration of the options to translation task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -924,7 +932,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tNormalization"></a>
 
 ### S2tNormalization
-<p>S2tNormalization contains configuration for the speech-to-text normalization.</p>
+S2tNormalization contains configuration for the speech-to-text normalization.
 
 
 | Field | Type | Label | Description |
@@ -940,7 +948,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tPipelineId"></a>
 
 ### S2tPipelineId
-<p>The pipeline id for a specific pipeline configuration</p>
+The pipeline id for a specific pipeline configuration
 
 
 | Field | Type | Label | Description |
@@ -955,11 +963,11 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.Silero"></a>
 
 ### Silero
-<p>Silero contains configuration for the Silero voice activity detection model.</p>
-<p>Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than
-<code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have
-upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
-<p>Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a></p>
+Silero contains configuration for the Silero voice activity detection model.
+
+Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than <code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.
+
+Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a>
 
 
 | Field | Type | Label | Description |
@@ -981,7 +989,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.Speech2TextConfig"></a>
 
 ### Speech2TextConfig
-<p>Speech2TextConfig is a configuration message for the speech-to-text pipeline</p>
+Speech2TextConfig is a configuration message for the speech-to-text pipeline
 
 
 | Field | Type | Label | Description |
@@ -1003,7 +1011,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.StreamingServer"></a>
 
 ### StreamingServer
-<p>StreamingServer contains information about the streaming server.</p>
+StreamingServer contains information about the streaming server.
 
 
 | Field | Type | Label | Description |
@@ -1021,7 +1029,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.StreamingSpeechRecognition"></a>
 
 ### StreamingSpeechRecognition
-<p>StreamingSpeechRecognition contains information about streaming speech recognition settings.</p>
+StreamingSpeechRecognition contains information about streaming speech recognition settings.
 
 
 | Field | Type | Label | Description |
@@ -1042,7 +1050,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.SymSpell"></a>
 
 ### SymSpell
-<p>SymSpell contains configuration for the SymSpell spelling correction.</p>
+SymSpell contains configuration for the SymSpell spelling correction.
 
 
 | Field | Type | Label | Description |
@@ -1059,7 +1067,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TrainUserLanguageModelRequest"></a>
 
 ### TrainUserLanguageModelRequest
-<p>TrainUserLanguageModelRequest is used to request the training of a user-specific language model.</p>
+TrainUserLanguageModelRequest is used to request the training of a user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -1075,7 +1083,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeFileRequest"></a>
 
 ### TranscribeFileRequest
-<p>A request to transcribe an audio file</p>
+A request to transcribe an audio file
 
 
 | Field | Type | Label | Description |
@@ -1091,7 +1099,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeFileResponse"></a>
 
 ### TranscribeFileResponse
-<p>The response message for a transcribe file request</p>
+The response message for a transcribe file request
 
 
 | Field | Type | Label | Description |
@@ -1108,7 +1116,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeRequestConfig"></a>
 
 ### TranscribeRequestConfig
-<p>Configuration for a request to transcribe audio</p>
+Configuration for a request to transcribe audio
 
 
 | Field | Type | Label | Description |
@@ -1133,7 +1141,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeStreamRequest"></a>
 
 ### TranscribeStreamRequest
-<p>Request to transcribe an audio stream</p>
+Request to transcribe an audio stream
 
 
 | Field | Type | Label | Description |
@@ -1151,7 +1159,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeStreamResponse"></a>
 
 ### TranscribeStreamResponse
-<p>The response message of a stream transcription</p>
+The response message of a stream transcription
 
 
 | Field | Type | Label | Description |
@@ -1164,6 +1172,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | utterance_start | [bool](#bool) |  | is it a start of the utterance |
 | audio_uuid | [string](#string) |  | id of the transcribed audio file |
 | end_of_speech_candidate | [bool](#bool) |  | Whether this response is an end-of-speech candidate. Sent only when the request set <code>TranscriptionReturnOptions.return_end_of_speech_candidate</code>, only under server-side turn detection, and only on the chunk where the server found the end of the caller's speech and its turn detector held the utterance open (not finished, an uncertain hold band, or the minimum endpointing delay), so the final may follow seconds later. Not sent without turn detection, when the detector judges the turn finished (the final is then sent on that same chunk), or while the utterance has no text yet. Never set on a final. At most once per pause: if the caller resumes speaking and pauses again, the next pause may send another one. With non-final results on, it is a FLAG on the non-final response the server sends for that chunk anyway, so it is an ordinary partial plus the hint, not an extra response; with non-final results off, the server sends one non-final response carrying the current text in <code>transcriptions</code>. It is a hint, not a commit: the utterance's final still follows, or the utterance continues if the caller resumes, and the final text may differ. Always false otherwise. |
+| turn_decision | [TurnDecision](#ondewo.s2t.TurnDecision) |  | The server's decision about the caller's turn on this chunk. Sent only when the request set <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended, and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset otherwise. |
 | config | [TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | The configuration for the transcription |
 
 
@@ -1174,7 +1183,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.Transcription"></a>
 
 ### Transcription
-<p>The transcription message</p>
+The transcription message
 
 
 | Field | Type | Label | Description |
@@ -1192,7 +1201,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscriptionAlternative"></a>
 
 ### TranscriptionAlternative
-<p>The alternative transcription message</p>
+The alternative transcription message
 
 
 | Field | Type | Label | Description |
@@ -1209,7 +1218,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscriptionReturnOptions"></a>
 
 ### TranscriptionReturnOptions
-<p>Configuration of the return values of a transcribe request</p>
+Configuration of the return values of a transcribe request
 
 
 | Field | Type | Label | Description |
@@ -1223,6 +1232,43 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | return_alternative_words_nr | [int32](#int32) |  | Optional. Number of alternative words to results |
 | return_word_timing | [bool](#bool) |  | Optional. Whether or not to return timestamps of start and end of the words. Only used in TranscribeFile. |
 | return_end_of_speech_candidate | [bool](#bool) |  | Optional. Whether the server should send an end-of-speech candidate on a stream (see <code>TranscribeStreamResponse.end_of_speech_candidate</code> for what is sent and when). Only used in TranscribeStream, and only acted on under server-side turn detection. Fixed per stream, like <code>return_start_of_speech</code>: the server completes each request config from the one in effect, so a later request without <code>return_options</code> keeps it, but a later <code>return_options</code> block replaces every return option at once and must repeat this field, or the candidate stops for the rest of the stream. Defaults to false: no candidate is sent, exactly as before this field existed. |
+| return_turn_decisions | [bool](#bool) |  | Optional. Whether the server reports its turn decisions on a stream (see <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to false: no decision is sent, exactly as before this field existed. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDecision"></a>
+
+### TurnDecision
+TurnDecision is what the server decided about the caller's turn on one chunk of a stream (see <code>TranscribeStreamResponse.turn_decision</code>): why an utterance ended, or why it was kept open.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| outcome | [TurnDecision.Outcome](#ondewo.s2t.TurnDecision.Outcome) |  | What the server decided. |
+| turn_detector | [TurnDecision.TurnDetector](#ondewo.s2t.TurnDecision.TurnDetector) |  | The turn detector of the stream, also on outcomes it did not decide (e.g. <code>OUTCOME_SILENCE_LIMIT</code>). |
+| end_of_turn_probability | [float](#float) | optional | The end-of-turn probability the turn detector gave on this chunk, 0 - 1. Unset when it gave none on this chunk: a chat LLM answers only yes or no, and <code>OUTCOME_NO_VERDICT</code>, <code>OUTCOME_DICTATION_GUARD</code> and a final the detector was not asked for carry none. |
+| end_of_turn_probability_threshold | [float](#float) | optional | The threshold <code>end_of_turn_probability</code> was compared with. Set exactly when the probability is. |
+| silence_seconds | [float](#float) |  | Seconds from the end of the caller's speech, as the voice activity detection placed it, to the end of this chunk. 0 while the caller is still speaking (e.g. <code>OUTCOME_MAX_UTTERANCE_DURATION</code>). |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionChatLlmOptions"></a>
+
+### TurnDetectionChatLlmOptions
+TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts below and the transcription of the turn, whether the caller has finished.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. The OpenAI-compatible endpoint and model of the chat LLM. Unset fields take the server's configured values. A <code>model</code> starting with <code>pipecat-</code> or <code>ondewo-s2t-model-</code> is refused with INVALID_ARGUMENT: those detectors have their own options. |
+| system_prompt | [string](#string) | optional | Optional. System prompt that guides the LLM. Unset = the server's configured prompt. |
+| user_prompt | [string](#string) | optional | Optional. User prompt that carries the turn under evaluation. Unset = the server's configured prompt. |
 
 
 
@@ -1232,7 +1278,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TurnDetectionContextTurn"></a>
 
 ### TurnDetectionContextTurn
-<p>One turn of the conversation context of the turn detection.</p>
+One turn of the conversation context of the turn detection, read only by <code>TurnDetectionEndOfUtteranceLlmOptions</code>.
 
 
 | Field | Type | Label | Description |
@@ -1248,12 +1294,31 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TurnDetectionConversationContext"></a>
 
 ### TurnDetectionConversationContext
-<p>The conversation context handed to an end-of-utterance turn-detection model.</p>
+TurnDetectionConversationContext carries the latest turns of the conversation for <code>TurnDetectionEndOfUtteranceLlmOptions</code> (see <code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| turns | [TurnDetectionContextTurn](#ondewo.s2t.TurnDetectionContextTurn) | repeated | The turns of the conversation, oldest first. They EXCLUDE the caller's utterance under evaluation, which the server appends itself. |
+| turn_detection_context_turns | [TurnDetectionContextTurn](#ondewo.s2t.TurnDetectionContextTurn) | repeated | The turns of the conversation, oldest first. They EXCLUDE the caller's utterance under evaluation, which the server appends itself. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions"></a>
+
+### TurnDetectionEndOfUtteranceLlmOptions
+TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g. <code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the end-of-utterance token after the turn's transcription and, when <code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. The OpenAI-compatible endpoint and served model name. Unset fields take the server's configured values. |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-utterance probability at or above which the caller is taken to have finished the turn, valid range: 0 - 1. Unset = the server's configured value (default: the threshold configured for the language of the stream). |
+| turn_detection_hold_bands | [TurnDetectionHoldBands](#ondewo.s2t.TurnDetectionHoldBands) | optional | Optional. How long a turn judged finished, but only with a probability below a band's upper bound, waits for further silence before it is committed. Unset = the server's configured value (default: the bands configured for the language of the stream). A wrapper only so that "set with no bands" (a turn at or above the threshold is committed at once) means something different from "unset". |
+| uncertain_min_words | [uint32](#uint32) | optional | Optional. The minimum number of words an utterance needs before a hold band may hold it; a shorter utterance judged finished is committed at once. Unset = the server's configured value (default: 3). |
+| exact_probability | [bool](#bool) | optional | Optional. Whether the exact probability of the end-of-utterance token is computed instead of being read from the returned top log probabilities. Unset = the server's configured value (default: false). Requires a deployment that returns prompt log probabilities (vLLM <code>prompt_logprobs</code>); on any other deployment the probability reads 0, so every turn is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
 
 
 
@@ -1263,13 +1328,13 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TurnDetectionHoldBand"></a>
 
 ### TurnDetectionHoldBand
-<p>One hold band of an end-of-utterance turn-detection model.</p>
+One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | upper_probability | [float](#float) |  | The exclusive upper bound of the end-of-utterance probabilities this band covers, valid range: 0 - 1. |
-| max_silence_seconds | [float](#float) |  | Seconds of silence a turn in this band waits before it is committed, valid range: 0 - 4. The server never holds longer than <code>incomplete_max_silence_seconds</code>. |
+| max_silence_seconds | [float](#float) |  | Seconds of silence a turn in this band waits before it is committed, valid range: 0 - 4. The server never holds longer than <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
 
 
 
@@ -1279,12 +1344,44 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TurnDetectionHoldBands"></a>
 
 ### TurnDetectionHoldBands
-<p>The hold bands of an end-of-utterance turn-detection model.</p>
+TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other detector reads them.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| bands | [TurnDetectionHoldBand](#ondewo.s2t.TurnDetectionHoldBand) | repeated | The bands; the first band, sorted by <code>upper_probability</code>, whose upper probability exceeds the end-of-utterance probability decides the hold. A probability above every band is finished at once. |
+| turn_detection_hold_bands | [TurnDetectionHoldBand](#ondewo.s2t.TurnDetectionHoldBand) | repeated | The bands, each holding a turn judged finished with a probability below its upper bound: the first band, sorted by <code>upper_probability</code>, whose upper probability exceeds the end-of-utterance probability decides the hold. A probability above every band is finished at once. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionOndewoDeFusionOptions"></a>
+
+### TurnDetectionOndewoDeFusionOptions
+TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn probability. The Triton heads, the text model's served name and the weights file are server settings.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. Addresses the vLLM deployment of the text model (<code>base_url</code>, <code>api_key</code>, <code>timeout</code>); <code>model</code> names the fusion variant, e.g. <code>ondewo-s2t-model-de-fusion-turn-detection</code>. Unset fields take the server's configured values. |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-turn probability at or above which the caller is taken to have finished the turn, valid range: 0 - 1. Unset = the server's configured value, else the weights file's threshold. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionOndewoDeOptions"></a>
+
+### TurnDetectionOndewoDeOptions
+TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges the turn from its text and word timing and is served by vLLM.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. The vLLM deployment: <code>base_url</code>, <code>api_key</code> and <code>timeout</code> address it, <code>model</code> is the served model name, e.g. <code>ondewo-s2t-model-de-vad-tsd-ondewo-qwen3-0.6b</code>. Unset fields take the server's configured values. |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-turn probability the model must reach for the caller to be taken to have finished the turn, valid range: 0 - 1. A turn below it is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. Unset = the server's configured value (default: 0.5). Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
 
 
 
@@ -1294,27 +1391,47 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TurnDetectionOptions"></a>
 
 ### TurnDetectionOptions
-<p>Configuration of the options to turn-detection in utterances</p>
+TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it apply to every detector.
+
+Precedence for every field: the request config's value (<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value (<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request config chooses a different detector than the pipeline config, the request config's detector is used with only its own fields: none of the pipeline config's detector fields carry over.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | active | [bool](#bool) | optional | Optional. Indicates if the turn-detection feature is active. |
-| full_utterance_deployment | [bool](#bool) | optional | Optional. Whether to transcribe the whole utterance when turn moment is detected. It is helpful to increase accuracy of transcriptions in cost of drop in speed. If deactivated, it just transcribe from last short silence period and concatenates the transcriptions of small audio chunks between tiny silences. |
-| turn_detection_system_prompt | [string](#string) | optional | Optional. System prompt used to guide the turn-detection model. |
-| turn_detection_user_prompt | [string](#string) | optional | Optional. User prompt used as input to the turn-detection model. |
-| turn_detection_llm_openai_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. Configuration options for the OpenAI client used for turn detection. Its <code>model</code> also selects the turn-detection model: a name starting with <code>pipecat-smart-turn</code> selects pipecat Smart Turn (audio only, served by Triton, configured by the <code>pipecat_*</code> fields; the other OpenAI options are ignored); a name starting with <code>ondewo-s2t-model-de-turn-detection</code> selects the ONDEWO German turn-detection model (the turn's text and timing, served by vLLM: the whole name is the served model name and <code>base_url</code>, <code>api_key</code>, <code>timeout</code> address the deployment); any other name is a chat LLM or an end-of-utterance LLM. A name starting with <code>pipecat-</code> or <code>ondewo-s2t-model-</code> that matches neither prefix is refused with INVALID_ARGUMENT. |
-| conversation_context | [TurnDetectionConversationContext](#ondewo.s2t.TurnDetectionConversationContext) | optional | Optional. The latest turns of the conversation before the caller's utterance under evaluation, handed to an end-of-utterance model (the LiveKit-shaped model that scores the probability of the end-of-utterance token) as preceding chat turns, so that it can judge the utterance against what was said before, e.g. a bare number answering a question for a number. The server keeps the context per stream, outside the effective request config: a request whose turn detection carries this field replaces it, an empty wrapper (no turns) clears it, and a request without it (including one that carries other turn detection options) keeps it. That is why it is a wrapper: the server merges request configs per whole top-level field, so a field it did not store itself could not survive a later request that carries turn detection without it. The server caps the number of turns and the length of each turn it uses. Unset or empty: the utterance is judged alone, exactly as before this field existed. Used only by an end-of-utterance model; ignored by a chat-LLM turn detector. Honoured only in a request config (<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>); ignored in a pipeline config (<code>StreamingSpeechRecognition.turn_detection</code>), where a per-stream context has no meaning. |
-| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-utterance probability at or above which the caller is taken to have finished the turn, valid range: 0 - 1. Unset = the server's configured value (default: the threshold configured for the language of the stream). Used only by an end-of-utterance model; ignored by a chat-LLM turn detector. Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
-| hold_bands | [TurnDetectionHoldBands](#ondewo.s2t.TurnDetectionHoldBands) | optional | Optional. The hold bands of an end-of-utterance model: how long a turn judged finished, but only with a probability below a band's upper bound, waits for further silence before it is committed. Unset = the server's configured value (default: the bands configured for the language of the stream). A wrapper only so that "set with no bands" (a turn at or above the threshold is committed at once) means something different from "unset". Used only by an end-of-utterance model; ignored by a chat-LLM turn detector. Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
-| uncertain_min_words | [uint32](#uint32) | optional | Optional. The minimum number of words an utterance needs before a hold band may hold it; a shorter utterance judged finished is committed at once. Unset = the server's configured value (default: 3). Used only by an end-of-utterance model; ignored by a chat-LLM turn detector. Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
-| incomplete_max_silence_seconds | [float](#float) | optional | Optional. Seconds of silence after an utterance judged NOT finished before it is finished anyway, valid range: 0 - 4. The server raises a value below the voice activity detection's <code>min_duration_off</code> to it. Unset = the server's configured value (default: the <code>min_duration_off</code> in use). Applies to every "not finished" verdict, whichever turn detector gave it. Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
-| exact_probability | [bool](#bool) | optional | Optional. Whether an end-of-utterance model computes the exact probability of the end-of-utterance token instead of reading it from the returned top log probabilities. Unset = the server's configured value (default: false). Requires a deployment that returns prompt log probabilities (vLLM <code>prompt_logprobs</code>); on any other deployment the probability reads 0, so every turn is judged not finished and waits for <code>incomplete_max_silence_seconds</code>. Used only by an end-of-utterance model; ignored by a chat-LLM turn detector. Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
-| pipecat_triton_model_name | [string](#string) | optional | Optional. The Triton model name of pipecat Smart Turn. Unset = the server's configured value (default: <code>ondewo-s2t-model-multi-turn-detection-pipecat-smart-turn-3.2-onnx-triton</code>). Used only when <code>turn_detection_llm_openai_options.model</code> selects pipecat Smart Turn. Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
-| pipecat_triton_server_host | [string](#string) | optional | Optional. Host name of the Triton inference server that serves pipecat Smart Turn, as <code>Pyannote.triton_server_host</code>. Unset = the server's configured value. The connection uses the server's Triton client TLS settings. Used only with pipecat Smart Turn. Precedence as above. |
-| pipecat_triton_server_port | [int64](#int64) | optional | Optional. Port of the Triton inference server that serves pipecat Smart Turn, as <code>Pyannote.triton_server_port</code>. Unset = the server's configured value. Used only with pipecat Smart Turn. Precedence as above. |
-| pipecat_max_audio_seconds | [float](#float) | optional | Optional. Seconds of the caller's audio, ending at the decision moment, that pipecat Smart Turn hears; valid range: 1 - 8 (shorter audio is left-padded with silence to 8 s, as the model was trained). Unset = the server's configured value (default: 8). Used only with pipecat Smart Turn. Precedence as above. |
-| pipecat_timeout_seconds | [float](#float) | optional | Optional. Seconds to wait for Triton's answer; a turn whose verdict does not arrive in time is judged not finished and waits for <code>incomplete_max_silence_seconds</code>. Valid range: 0 - 5, exclusive of 0. Unset = the server's configured value (default: 0.2). Used only with pipecat Smart Turn. Precedence as above. |
+| full_utterance_deployment | [bool](#bool) | optional | Optional. Whether to transcribe the whole utterance when the end of a turn is detected. It increases the accuracy of the transcription at the cost of speed. If deactivated, only the audio after the last short silence is transcribed and the transcriptions of the short audio chunks between silences are concatenated. |
+| turn_detection_system_prompt | [string](#string) | optional | **Deprecated.** Optional. Deprecated in favour of <code>turn_detection_chat_llm_options.system_prompt</code>, but still honoured so that configurations written for ondewo-s2t-api 7.5.0 and earlier keep working unchanged. Read only when <code>oneof_turn_detector</code> is not set. |
+| turn_detection_user_prompt | [string](#string) | optional | **Deprecated.** Optional. Deprecated in favour of <code>turn_detection_chat_llm_options.user_prompt</code>, but still honoured. Read only when <code>oneof_turn_detector</code> is not set. |
+| turn_detection_llm_openai_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | **Deprecated.** Optional. Deprecated in favour of <code>oneof_turn_detector</code>, but still honoured. Read only when <code>oneof_turn_detector</code> is not set; its <code>model</code> then selects the detector by its name, as before <code>oneof_turn_detector</code> existed: a name starting with <code>pipecat-smart-turn</code> selects pipecat Smart Turn, one starting with <code>ondewo-s2t-model-de-vad-tsd-ondewo-qwen3</code> the ONDEWO German turn-detection model, one starting with <code>ondewo-s2t-model-de-fusion-turn-detection</code> the ONDEWO German fusion turn detector, and any other name a chat LLM or an end-of-utterance LLM. A name starting with <code>pipecat-</code> or <code>ondewo-s2t-model-</code> that matches none of these is refused with INVALID_ARGUMENT. On this path every detector-specific value is the server's configured value. |
+| incomplete_max_silence_seconds | [float](#float) | optional | Optional. Seconds of silence after an utterance judged NOT finished before it is finished anyway, valid range: 0 - 4. The server raises a value below the voice activity detection's <code>min_duration_off</code> to it. Unset = the server's configured value (default: the <code>min_duration_off</code> in use). Applies to every "not finished" verdict, whichever detector gave it, including a verdict that did not arrive in time. |
+| turn_detection_conversation_context | [TurnDetectionConversationContext](#ondewo.s2t.TurnDetectionConversationContext) | optional | Optional. The latest turns of the conversation before the caller's utterance under evaluation, handed to the end-of-utterance LLM as preceding chat turns so that it can judge the utterance against what was said before, e.g. a bare number answering a question for a number. Kept outside <code>oneof_turn_detector</code> because it is conversation data, not detector configuration: the server keeps it per stream, a request whose turn detection carries this field replaces it, an empty wrapper (no turns) clears it, and a request without it keeps it. That is why it is a wrapper: the server merges request configs per whole top-level field, so a field it did not store itself could not survive a later request that carries turn detection without it. The server caps the number of turns and the length of each turn. Unset or empty: the utterance is judged alone. Read only by <code>turn_detection_end_of_utterance_llm_options</code>; ignored by every other detector. Honoured only in a request config; ignored in a pipeline config, where a per-stream context has no meaning. |
+| turn_detection_chat_llm_options | [TurnDetectionChatLlmOptions](#ondewo.s2t.TurnDetectionChatLlmOptions) |  | A chat LLM asked, with a prompt, whether the caller has finished the turn. |
+| turn_detection_end_of_utterance_llm_options | [TurnDetectionEndOfUtteranceLlmOptions](#ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions) |  | An end-of-utterance LLM (LiveKit-shaped) that scores the probability of the end-of-utterance token. |
+| turn_detection_ondewo_de_options | [TurnDetectionOndewoDeOptions](#ondewo.s2t.TurnDetectionOndewoDeOptions) |  | The ONDEWO German turn-detection model: the turn's text and timing, served by vLLM. |
+| turn_detection_ondewo_de_fusion_options | [TurnDetectionOndewoDeFusionOptions](#ondewo.s2t.TurnDetectionOndewoDeFusionOptions) |  | The ONDEWO German fusion turn detector: the ONDEWO German text model on vLLM plus acoustic heads on Triton, combined into one end-of-turn probability. |
+| turn_detection_pipecat_smart_turn_options | [TurnDetectionPipecatSmartTurnOptions](#ondewo.s2t.TurnDetectionPipecatSmartTurnOptions) |  | pipecat Smart Turn v3.2: audio only, served by Triton. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionPipecatSmartTurnOptions"></a>
+
+### TurnDetectionPipecatSmartTurnOptions
+TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the turn from the caller's audio alone and is served by Triton.
+
+Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| model_name | [string](#string) | optional | Optional. Full name of the Triton model. Unset = the server's configured value (default: <code>ondewo-s2t-model-multi-turn-detection-pipecat-smart-turn-3.2-onnx-triton</code>). |
+| triton_server_host | [string](#string) | optional | Optional. Host name of the Triton inference server that serves the model, as <code>Pyannote.triton_server_host</code>. Unset = the server's configured value. The connection uses the server's Triton client TLS settings. |
+| triton_server_port | [int64](#int64) | optional | Optional. Port of the Triton inference server that serves the model, as <code>Pyannote.triton_server_port</code>. Unset = the server's configured value. |
+| max_audio_seconds | [float](#float) | optional | Optional. Seconds of the caller's audio, ending at the decision moment, that the model hears; valid range: 1 - 8. Shorter audio is left-padded with silence to 8 s, as the model was trained. Unset = the server's configured value (default: 8). |
+| timeout_seconds | [float](#float) | optional | Optional. Seconds to wait for Triton's answer, valid range: greater than 0, at most 5. A turn whose verdict does not arrive in time is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. Unset = the server's configured value (default: 0.2). |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-turn probability Smart Turn must report for the caller to be taken to have finished the turn, valid range: 0 - 1. A turn below it is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. Unset = the server's configured value (default: 0.5). Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
 
 
 
@@ -1324,7 +1441,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.UtteranceDetectionOptions"></a>
 
 ### UtteranceDetectionOptions
-<p>Configuration of the options to detect utterances</p>
+Configuration of the options to detect utterances
 
 
 | Field | Type | Label | Description |
@@ -1343,7 +1460,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.VoiceActivityDetection"></a>
 
 ### VoiceActivityDetection
-<p>VoiceActivityDetection contains information about voice activity detection settings.</p>
+VoiceActivityDetection contains information about voice activity detection settings.
 
 
 | Field | Type | Label | Description |
@@ -1364,7 +1481,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.Wav2Vec"></a>
 
 ### Wav2Vec
-<p>Wav2Vec contains information about the Wav2Vec model.</p>
+Wav2Vec contains information about the Wav2Vec model.
 
 
 | Field | Type | Label | Description |
@@ -1380,7 +1497,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.Wav2VecTriton"></a>
 
 ### Wav2VecTriton
-<p>Wav2VecTriton contains information about the Wav2Vec model using Triton.</p>
+Wav2VecTriton contains information about the Wav2Vec model using Triton.
 
 
 | Field | Type | Label | Description |
@@ -1400,11 +1517,9 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.WespeakerTsd"></a>
 
 ### WespeakerTsd
-<p>WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD)
-model. Given a reference speaker embedding, it decides whether a newly detected utterance
-was spoken by the same person, so that speech from a different speaker (e.g. background
-noise, crosstalk, or a barge-in) can be rejected.</p>
-<p>Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a></p>
+WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD) model. Given a reference speaker embedding, it decides whether a newly detected utterance was spoken by the same person, so that speech from a different speaker (e.g. background noise, crosstalk, or a barge-in) can be rejected.
+
+Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a>
 
 
 | Field | Type | Label | Description |
@@ -1425,7 +1540,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.Whisper"></a>
 
 ### Whisper
-<p>Whisper contains information about the Whisper model.</p>
+Whisper contains information about the Whisper model.
 
 
 | Field | Type | Label | Description |
@@ -1443,7 +1558,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.WhisperTriton"></a>
 
 ### WhisperTriton
-<p>WhisperTriton contains information about the Whisper model using Triton.</p>
+WhisperTriton contains information about the Whisper model using Triton.
 
 
 | Field | Type | Label | Description |
@@ -1465,7 +1580,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.WordAlternative"></a>
 
 ### WordAlternative
-<p>The word alternative message</p>
+The word alternative message
 
 
 | Field | Type | Label | Description |
@@ -1481,7 +1596,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.WordDetail"></a>
 
 ### WordDetail
-<p>WordDetail provides word-specific information for recognized words.</p>
+WordDetail provides word-specific information for recognized words.
 
 
 | Field | Type | Label | Description |
@@ -1533,7 +1648,7 @@ The inference backend configuration
 <a name="ondewo.s2t.ReasoningEffort"></a>
 
 ### ReasoningEffort
-<p>Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.</p>
+Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -1548,7 +1663,7 @@ The inference backend configuration
 <a name="ondewo.s2t.ServiceTier"></a>
 
 ### ServiceTier
-<p>Latency tier to use for processing an OpenAI request. Affects cost and throughput.</p>
+Latency tier to use for processing an OpenAI request. Affects cost and throughput.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -1564,9 +1679,7 @@ The inference backend configuration
 <a name="ondewo.s2t.TsdMethod"></a>
 
 ### TsdMethod
-<p>TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a
-newly detected utterance came from the main speaker of the call, so that speech from anyone
-else (crosstalk, background speakers, barge-in) can be rejected.</p>
+TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a newly detected utterance came from the main speaker of the call, so that speech from anyone else (crosstalk, background speakers, barge-in) can be rejected.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -1577,10 +1690,48 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 
 
 
+<a name="ondewo.s2t.TurnDecision.Outcome"></a>
+
+### TurnDecision.Outcome
+What the server decided.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OUTCOME_UNSPECIFIED | 0 | Unspecified. Never sent. |
+| OUTCOME_NOT_FINISHED | 1 | Not final: the turn detector judged the turn not finished. The utterance stays open until the caller speaks again or the silence reaches <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
+| OUTCOME_NO_VERDICT | 2 | Not final: the turn detector gave no usable verdict (unreachable, too late or an unusable answer), which counts as not finished. |
+| OUTCOME_DICTATION_GUARD | 3 | Not final: the text stops in the middle of a dictated value (a number, an IBAN, ...), so the turn counts as not finished without asking the turn detector. |
+| OUTCOME_HOLD_UNCERTAIN | 4 | Not final: the turn detector judged the turn finished, but with a probability inside a hold band, so the utterance is held for the band's silence before it is committed. |
+| OUTCOME_HOLD_MIN_DELAY | 5 | Not final: the turn detector judged the turn finished, committed only after the minimum endpointing delay of silence. |
+| OUTCOME_FINISHED | 6 | Final: the turn detector judged the turn finished. |
+| OUTCOME_HOLD_ELAPSED | 7 | Final: a hold (<code>OUTCOME_HOLD_UNCERTAIN</code>, <code>OUTCOME_HOLD_MIN_DELAY</code>) ran out in silence. |
+| OUTCOME_SILENCE_LIMIT | 8 | Final: after a turn kept open as not finished, the silence reached <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
+| OUTCOME_END_OF_SPEECH | 9 | Final: the voice activity detection found the end of speech (<code>min_duration_off</code> of silence) and no turn detector was asked: there is no turn detection on the stream (<code>turn_detector</code> is <code>TURN_DETECTOR_UNSPECIFIED</code>), or the audio after the last partial window was too short or too quiet to judge. |
+| OUTCOME_MAX_UTTERANCE_DURATION | 10 | Final: the utterance reached the server's maximum utterance duration. |
+| OUTCOME_END_OF_STREAM | 11 | Final: the stream ended during the utterance. |
+
+
+
+<a name="ondewo.s2t.TurnDecision.TurnDetector"></a>
+
+### TurnDecision.TurnDetector
+The turn detector of the stream (the variant of <code>TurnDetectionOptions.oneof_turn_detector</code> in use).
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| TURN_DETECTOR_UNSPECIFIED | 0 | No turn detection on this stream. |
+| TURN_DETECTOR_CHAT_LLM | 1 | <code>TurnDetectionOptions.turn_detection_chat_llm_options</code> |
+| TURN_DETECTOR_END_OF_UTTERANCE_LLM | 2 | <code>TurnDetectionOptions.turn_detection_end_of_utterance_llm_options</code> |
+| TURN_DETECTOR_ONDEWO_DE | 3 | <code>TurnDetectionOptions.turn_detection_ondewo_de_options</code> |
+| TURN_DETECTOR_ONDEWO_DE_FUSION | 4 | <code>TurnDetectionOptions.turn_detection_ondewo_de_fusion_options</code> |
+| TURN_DETECTOR_PIPECAT_SMART_TURN | 5 | <code>TurnDetectionOptions.turn_detection_pipecat_smart_turn_options</code> |
+
+
+
 <a name="ondewo.s2t.TurnDetectionContextTurn.Role"></a>
 
 ### TurnDetectionContextTurn.Role
-<p>Who spoke the turn.</p>
+Who spoke the turn.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -1593,7 +1744,7 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 <a name="ondewo.s2t.VadMethod"></a>
 
 ### VadMethod
-<p>VadMethod selects the model used to split the audio stream into utterances.</p>
+VadMethod selects the model used to split the audio stream into utterances.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -1606,7 +1757,7 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 <a name="ondewo.s2t.Verbosity"></a>
 
 ### Verbosity
-<p>Verbosity level for the response output.</p>
+Verbosity level for the response output.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -1624,7 +1775,7 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 <a name="ondewo.s2t.Speech2Text"></a>
 
 ### Speech2Text
-<p>Speech-to-text service</p>
+Speech-to-text service
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
