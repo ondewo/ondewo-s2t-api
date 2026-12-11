@@ -2,6 +2,24 @@
 
 *****************
 
+## Unreleased
+
+### New Features
+
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Silero options per request:
+  `TranscribeRequestConfig.silero` (field 13, in the `voice_activity_detection` oneof next to `pyannote`) sets
+  `threshold`, `min_speech_duration_ms`, `min_silence_duration_ms` and `speech_pad_ms` of a pipeline whose voice
+  activity detection is Silero (e.g. the native nemotron streaming pipelines); an unset field keeps the pipeline value.
+  `min_silence_duration_ms` also sets when the server ends an utterance and the lower bound of the hold after a turn
+  judged not finished, as `Pyannote.min_duration_off` does on a Pyannote pipeline. Silero options on a Pyannote
+  pipeline and values out of range are refused (INVALID_ARGUMENT); Pyannote options on a Silero pipeline are ignored.
+
+### Backwards Compatibility
+
+Only a new oneof member. A request without it behaves as before; an older server ignores the unknown field.
+
+*****************
+
 ## Release ONDEWO S2T API 7.7.0
 
 ### New Features
