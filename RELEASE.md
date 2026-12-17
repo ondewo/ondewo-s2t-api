@@ -2,6 +2,53 @@
 
 *****************
 
+## Release ONDEWO S2T API 7.8.0
+
+### New Features
+
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Native streaming of
+  nemotron-3.5-asr-streaming: `AcousticModels.nemotron_streaming` (`NemotronStreaming`, field 11) configures a pipeline
+  of the new acoustic model type `nemotron_streaming`: the Triton streaming model, the Triton offline model, `language`,
+  `lookahead`, where the word timings of a final come from (`word_timing`: `offline` or `none`), whether the text of a
+  final comes from the offline model too (`final_from_offline`), whether non-final transcriptions follow
+  `transcribe_not_final_period_seconds` (`apply_transcribe_not_final_period`) and the request timeout. A stream keeps
+  one sequence per utterance open on the streaming model and sends it every audio chunk once instead of transcribing the
+  growing utterance again. The offline model serves the fallback when a sequence fails, the word timings and the
+  non-streaming endpoints. The same Triton server must serve both models.
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Per-request lookahead of a streaming acoustic model:
+  `TranscribeRequestConfig.acoustic_model_lookahead` (field 20) is its right attention context in encoder frames,
+  which sets its chunk size and latency. nemotron-3.5-asr-streaming (80 ms frames) supports 0 (80 ms), 1 (160 ms),
+  3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the pipeline's; an unsupported value, or any value for an acoustic
+  model without a lookahead, is refused with INVALID_ARGUMENT.
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Language detection: `TranscribeRequestConfig.language`
+  takes `auto` for nemotron-3.5-asr-streaming (besides its locales), and `Transcription.detected_language` (field 20)
+  returns the locale the acoustic model detected (the language tag nemotron emits after a sentence's terminal
+  punctuation), in the transcriptions of `TranscribeStreamResponse` and `TranscribeFileResponse`; empty when none.
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Silero options per request:
+  `TranscribeRequestConfig.silero` (field 13, in the `voice_activity_detection` oneof next to `pyannote`) sets
+  `threshold`, `min_speech_duration_ms`, `min_silence_duration_ms` and `speech_pad_ms` of a pipeline whose voice
+  activity detection is Silero (e.g. the native nemotron streaming pipelines); an unset field keeps the pipeline value.
+  `min_silence_duration_ms` also sets when the server ends an utterance and the lower bound of the hold after a turn
+  judged not finished, as `Pyannote.min_duration_off` does on a Pyannote pipeline. Silero options on a Pyannote
+  pipeline and values out of range are refused (INVALID_ARGUMENT); Pyannote options on a Silero pipeline are ignored.
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Processing metrics of the server:
+  `TranscribeStreamResponse.processing_metrics` (field 11) and `TranscribeFileResponse.processing_metrics` (field 4)
+  report what each processing step measured and decided (`ProcessingMetrics` of `ProcessingStep`): audio pre-processing,
+  voice activity detection, acoustic model, word timing, turn detection, target speaker detection, post-processing and
+  the response itself, each with its start, its duration, its score and threshold where it has one, and its decision. A
+  non-final response carries the steps since the previous response, a final every step of its utterance. Meant for
+  diagnosis and benchmarks; it never carries the transcription. Opt in with
+  `TranscriptionReturnOptions.return_processing_metrics` (field 11), fixed per stream like
+  `return_end_of_speech_candidate` (a mid-stream `return_options` block must repeat it).
+
+### Backwards Compatibility
+
+Only new fields, messages and one new oneof member. A request that sets none of them behaves as before; an older server
+ignores the unknown fields. `return_processing_metrics` defaults to `false`, so a client that does not opt in never
+receives `processing_metrics`; a 7.7.0 client ignores `detected_language`.
+
+*****************
+
 ## Release ONDEWO S2T API 7.7.0
 
 ### New Features
