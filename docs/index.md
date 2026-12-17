@@ -22,6 +22,7 @@
     - [ListS2tPipelinesRequest](#ondewo.s2t.ListS2tPipelinesRequest)
     - [ListS2tPipelinesResponse](#ondewo.s2t.ListS2tPipelinesResponse)
     - [Logging](#ondewo.s2t.Logging)
+    - [NemotronStreaming](#ondewo.s2t.NemotronStreaming)
     - [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions)
     - [OpenaiLlmOptions.DefaultHeadersEntry](#ondewo.s2t.OpenaiLlmOptions.DefaultHeadersEntry)
     - [OpenaiLlmOptions.LogitBiasEntry](#ondewo.s2t.OpenaiLlmOptions.LogitBiasEntry)
@@ -29,6 +30,9 @@
     - [PostProcessing](#ondewo.s2t.PostProcessing)
     - [PostProcessingOptions](#ondewo.s2t.PostProcessingOptions)
     - [PostProcessors](#ondewo.s2t.PostProcessors)
+    - [ProcessingMetrics](#ondewo.s2t.ProcessingMetrics)
+    - [ProcessingStep](#ondewo.s2t.ProcessingStep)
+    - [ProcessingStep.DetailsEntry](#ondewo.s2t.ProcessingStep.DetailsEntry)
     - [PtFiles](#ondewo.s2t.PtFiles)
     - [Pyannote](#ondewo.s2t.Pyannote)
     - [S2tCloudProviderConfig](#ondewo.s2t.S2tCloudProviderConfig)
@@ -128,6 +132,7 @@ AcousticModels contains information about different types of acoustic models.
 | s2t_cloud_service_google | [S2tCloudServiceGoogle](#ondewo.s2t.S2tCloudServiceGoogle) |  | Google cloud service inference settings. |
 | s2t_cloud_service_microsoft | [S2tCloudServiceMicrosoft](#ondewo.s2t.S2tCloudServiceMicrosoft) |  | Microsoft Azure cloud service inference settings. |
 | parakeet | [Parakeet](#ondewo.s2t.Parakeet) |  | Configuration for the Parakeet model. |
+| nemotron_streaming | [NemotronStreaming](#ondewo.s2t.NemotronStreaming) |  | Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline. |
 
 
 
@@ -403,6 +408,33 @@ Logging contains configuration for logging.
 
 
 
+<a name="ondewo.s2t.NemotronStreaming"></a>
+
+### NemotronStreaming
+NemotronStreaming contains the configuration of native cache-aware streaming of nemotron-3.5-asr-streaming on Triton (acoustic model type <code>nemotron_streaming</code>): a stream keeps one Triton sequence per utterance open on the streaming model and sends every audio chunk to it once, instead of re-transcribing the growing utterance. The offline model serves everything else: the fallback when a sequence fails, the word timings of a final, and the non-streaming endpoints. Both models must be served by the same Triton inference server.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| triton_model_name | [string](#string) |  | Name of the Triton streaming model (sequence batcher; inputs <code>audio_chunk</code>, <code>language</code>, <code>lookahead</code>, output <code>transcription</code>: the whole text of the sequence so far, and optionally <code>detected_language</code>). |
+| triton_model_version | [string](#string) | optional | Version of the Triton streaming model. Unset: &quot;1&quot;. |
+| offline_triton_model_name | [string](#string) |  | Name of the Triton offline model, with the input and output contract of the Parakeet model. |
+| offline_triton_model_version | [string](#string) | optional | Version of the Triton offline model. Unset: &quot;1&quot;. |
+| check_status_timeout | [int64](#int64) | optional | Timeout in seconds for checking the status of both models at start-up. Unset: 2. |
+| triton_server_host | [string](#string) |  | Host name of the triton inference server that serves both models |
+| triton_server_port | [int64](#int64) | optional | Port number of the triton inference server that serves both models. Unset: 8001. |
+| language | [string](#string) | optional | Language prompt sent at the start of each sequence: a locale of the model (BCP-47, e.g. &apos;de-DE&apos;) or &apos;auto&apos;. Unset: &apos;de-DE&apos;. A request overrides it with <code>TranscribeRequestConfig.language</code>. |
+| lookahead | [int64](#int64) | optional | Right context of the streaming model in 80 ms frames (0, 1, 3, 6 or 13; chunks of 80, 160, 320, 560 or 1120 ms), sent at the start of each sequence. Unset: the default of the model. A request overrides it with <code>TranscribeRequestConfig.acoustic_model_lookahead</code>. |
+| word_timing | [string](#string) | optional | Where the word timings of a final come from: &apos;offline&apos; (one offline transcription of the utterance, run concurrently with the end of the sequence, only when the client asks for word timings) or &apos;none&apos; (no word timings). Unset: &apos;offline&apos;. |
+| final_from_offline | [bool](#bool) |  | Take the text of every final from the offline transcription too (one offline call per final, whether or not word timings are asked for). Defaults to false: the final is the text of the streaming model. |
+| apply_transcribe_not_final_period | [bool](#bool) |  | Emit a non-final transcription at most once per <code>transcribe_not_final_period_seconds</code> of audio. Defaults to false: a non-final transcription after every processed audio chunk whose text changed. |
+| request_timeout_seconds | [float](#float) | optional | Client timeout in seconds of one request to the streaming model; a timeout counts as a failure of the sequence (fallback to the offline model). Must be positive. Unset: 10. |
+
+
+
+
+
+
 <a name="ondewo.s2t.OpenaiLlmOptions"></a>
 
 ### OpenaiLlmOptions
@@ -547,6 +579,63 @@ PostProcessors contains configurations for post-processors.
 | sym_spell | [SymSpell](#ondewo.s2t.SymSpell) |  | Configuration of the SymSpell spelling correction. |
 | normalization | [S2tNormalization](#ondewo.s2t.S2tNormalization) |  | Configuration of the normalization object. |
 | llm_post_processing | [S2tLlmPostProcessing](#ondewo.s2t.S2tLlmPostProcessing) |  | Configuration of the LLM post-processing. |
+
+
+
+
+
+
+<a name="ondewo.s2t.ProcessingMetrics"></a>
+
+### ProcessingMetrics
+ProcessingMetrics are the measurements and decisions of the server's processing steps for one response (<code>TranscribeStreamResponse.processing_metrics</code>, <code>TranscribeFileResponse.processing_metrics</code>), requested with <code>TranscriptionReturnOptions.return_processing_metrics</code>. Each step is one call of one component, in the order the server ran them. The server collects them with timers only, at no extra model call.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| steps | [ProcessingStep](#ondewo.s2t.ProcessingStep) | repeated | The steps, in the order they started. Which steps a response carries: see the field that holds this message. |
+| dropped_steps | [int32](#int32) |  | Steps recorded but not sent, because the steps of one utterance exceeded the server's cap (the oldest ones are dropped first, e.g. voice activity searches of a long silence). 0 normally. |
+| audio_received_seconds | [double](#double) |  | Seconds of audio the server had received when it built this response (TranscribeFile: the file's duration). |
+| elapsed_seconds | [double](#double) |  | Seconds since the request started (the stream's first request, or the file request) when the server built this response. For a client that streams in real time, <code>elapsed_seconds - audio_received_seconds</code> is how far the server lags behind the audio. |
+
+
+
+
+
+
+<a name="ondewo.s2t.ProcessingStep"></a>
+
+### ProcessingStep
+ProcessingStep is one call of one processing component of the server: what it took, what it scored and what it decided. The component and step names and the decision values are listed in the ondewo-s2t documentation (<code>docs/PROCESSING_METRICS.md</code>); a newer server may add names, so a client must accept unknown ones.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| component | [string](#string) |  | The component, e.g. <code>preprocessing</code>, <code>vad</code>, <code>acoustic_model</code>, <code>word_timing</code>, <code>turn_detection</code>, <code>target_speaker_detection</code>, <code>postprocessing</code>, <code>utterance</code>, <code>response</code>. |
+| step | [string](#string) |  | The step within the component, e.g. <code>end_search</code> of <code>vad</code>, <code>partial</code> or <code>final</code> of <code>acoustic_model</code>, <code>verdict</code> of <code>turn_detection</code>. |
+| stream_time_seconds | [double](#double) |  | Seconds of audio of the stream the server had processed when the step ran (the end of the newest processed chunk; TranscribeFile: the file's duration). |
+| start_seconds | [double](#double) |  | When the step started, in seconds since the request started. |
+| duration_ms | [double](#double) |  | How long the step took, in milliseconds (wall clock, including waiting for a remote model). |
+| score | [double](#double) | optional | The component's score where it has one: the end-of-turn probability of a turn detector, the speaker similarity of target speaker detection, the confidence of an acoustic model that returns one. Unset otherwise. |
+| threshold | [double](#double) | optional | The threshold the score was compared with, where the decision is a threshold on the score. Unset otherwise. |
+| decision | [string](#string) |  | What the step decided, e.g. <code>found</code> / <code>not_found</code> (voice activity detection), <code>finished</code> / <code>not_finished</code> (turn detection), <code>accepted</code> / <code>rejected</code> (target speaker detection), <code>changed</code> / <code>unchanged</code> (post-processing). Empty for a step that only measures. |
+| details | [ProcessingStep.DetailsEntry](#ondewo.s2t.ProcessingStep.DetailsEntry) | repeated | Further measurements of the step as text, e.g. <code>audio_seconds</code>, <code>model</code>, <code>boundary_seconds</code>. Never the transcription or any other content of the caller's speech. |
+
+
+
+
+
+
+<a name="ondewo.s2t.ProcessingStep.DetailsEntry"></a>
+
+### ProcessingStep.DetailsEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
 
 
 
@@ -1107,6 +1196,7 @@ The response message for a transcribe file request
 | transcriptions | [Transcription](#ondewo.s2t.Transcription) | repeated | List of transcriptions with confidence level |
 | time | [float](#float) |  | The time the transcription took |
 | audio_uuid | [string](#string) |  | id of the transcribed audio file |
+| processing_metrics | [ProcessingMetrics](#ondewo.s2t.ProcessingMetrics) |  | What the server's processing steps measured and decided for this file: every step of the request. Sent only when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>; unset otherwise. |
 
 
 
@@ -1126,12 +1216,14 @@ Configuration for a request to transcribe audio
 | language_model_name | [string](#string) |  | Name of the language model |
 | post_processing | [PostProcessingOptions](#ondewo.s2t.PostProcessingOptions) |  | The postprocessing options |
 | utterance_detection | [UtteranceDetectionOptions](#ondewo.s2t.UtteranceDetectionOptions) |  | The utterance detection options |
-| pyannote | [Pyannote](#ondewo.s2t.Pyannote) |  | Voice activity detection with pyannote |
+| pyannote | [Pyannote](#ondewo.s2t.Pyannote) |  | Voice activity detection with pyannote. Applies when the voice activity detection of the pipeline is Pyannote. On a pipeline whose voice activity detection is Silero the server ignores these options (it logs a warning) and keeps the pipeline&apos;s Silero settings: send <code>silero</code> there. |
+| silero | [Silero](#ondewo.s2t.Silero) |  | Voice activity detection with silero. Applies when the voice activity detection of the pipeline is Silero (e.g. the native nemotron streaming pipelines). Each field that is set overrides the pipeline value for this request, an unset optional field keeps the pipeline value: <code>threshold</code> (in [0, 1]), <code>min_speech_duration_ms</code>, <code>min_silence_duration_ms</code> and <code>speech_pad_ms</code> (each &gt;= 0); a value out of range is refused (INVALID_ARGUMENT). <code>min_silence_duration_ms</code> also sets the silence after which the server ends an utterance and the lower bound of the hold after a turn judged not finished, as <code>Pyannote.min_duration_off</code> does on a Pyannote pipeline. <code>model_name</code>, <code>min_audio_size</code>, <code>triton_server_host</code> and <code>triton_server_port</code> are not read from a request: the pipeline&apos;s are used. On a pipeline whose voice activity detection is Pyannote these options are refused (INVALID_ARGUMENT): send <code>pyannote</code> there. |
 | return_options | [TranscriptionReturnOptions](#ondewo.s2t.TranscriptionReturnOptions) |  | The transcribe return options |
-| language | [string](#string) | optional | Optional. Specify language of transcription to return |
+| language | [string](#string) | optional | Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline. A language the acoustic model does not support is refused (INVALID_ARGUMENT). |
 | task | [string](#string) | optional | Optional. Specify task of s2t model, e.g. &apos;transcribe&apos; and &apos;translate&apos; |
 | s2t_service_config | [google.protobuf.Struct](#google.protobuf.Struct) | optional | Optional. <code>s2t_service_config</code> provides the configuration of the service such as API key, bearer tokens, JWT, and other header information as key value pairs, e.g., <pre><code>MY_API_KEY=&apos;LKJDIFe244LKJOI&apos;</code></pre> For Amazon S2T service, the following arguments should be passed in form of a dict: <ul> <li><code>aws_access_key_id</code> (required) Access key id to access Amazon Web Service.</li> <li><code>aws_secret_access_key</code> (required) Secret access key to access Amazon Web Service.</li> <li><code>region</code> (required) Region name of Amazon Server.</li> </ul> Example: <code>s2t_config_service={&apos;aws_access_key_id&apos;: &apos;YOUR_AWS_ACCESS_KEY_ID&apos;, &apos;aws_secret_access_key&apos;: &apos;YOUR_AWS_SECRET_ACCESS_KEY&apos;, &apos;region&apos;: &apos;YOUR_AMAZON_SERVER_REGION_NAME&apos;}</code> For Deepgram S2T service, the following argument should be passed in form of a dict: <ul> <li><code>api_key</code> (required) API key of Deepgram account to access Deepgram S2T service.</li> </ul> Example: <code>s2t_config_service={&apos;api_key&apos;: &apos;YOUR_DEEPGRAM_API_KEY&apos;}</code> <br> For Google cloud S2T service, the following arguments should be passed in form of a dict: <ul> <li><code>api_key</code> (required) API key of Google cloud to access its S2T service.</li> <li><code>api_endpoint</code> (optional) Regional API endpoint of Google cloud S2T service. (Defaults to &apos;eu-speech.googleapis.com&apos;)</li> </ul> Example: <code>s2t_config_service={&apos;api_key&apos;: &apos;YOUR_GOOGLE_CLOUD_API_KEY&apos;, &apos;api_endpoint&apos;: &apos;YOUR_GOOGLE_CLOUD_API_ENDPOINT&apos;}</code> For Microsoft Azure S2T service, the following arguments should be passed in form of a dict: <ul> <li><code>subscription_key</code> (required) Subscription key to access Microsoft Azure Service.</li> <li><code>region</code> (required) Region name of Microsoft Azure Server.</li> </ul> Example: <code>s2t_config_service={&apos;subscription_key&apos;: &apos;YOUR_MICROSOFT_AZURE_SUBSCRIPTION_KEY&apos;, &apos;region&apos;: &apos;YOUR_MICROSOFT_AZURE_SERVER_REGION_NAME&apos;}</code> Note: ondewo-s2t will raise an error if you don&apos;t pass any of the required arguments above. |
 | s2t_cloud_provider_config | [S2tCloudProviderConfig](#ondewo.s2t.S2tCloudProviderConfig) | optional | Optional. Defines the cloud provider&apos;s specific configuration for using speech to text cloud services. The default value is None. |
+| acoustic_model_lookahead | [int64](#int64) | optional | Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports 0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline. A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>, the cadence at which the server processes the audio of a stream. |
 
 
 
@@ -1173,6 +1265,7 @@ The response message of a stream transcription
 | audio_uuid | [string](#string) |  | id of the transcribed audio file |
 | end_of_speech_candidate | [bool](#bool) |  | Whether this response is an end-of-speech candidate. Sent only when the request set <code>TranscriptionReturnOptions.return_end_of_speech_candidate</code>, only under server-side turn detection, and only on the chunk where the server found the end of the caller's speech and its turn detector held the utterance open (not finished, an uncertain hold band, or the minimum endpointing delay), so the final may follow seconds later. Not sent without turn detection, when the detector judges the turn finished (the final is then sent on that same chunk), or while the utterance has no text yet. Never set on a final. At most once per pause: if the caller resumes speaking and pauses again, the next pause may send another one. With non-final results on, it is a FLAG on the non-final response the server sends for that chunk anyway, so it is an ordinary partial plus the hint, not an extra response; with non-final results off, the server sends one non-final response carrying the current text in <code>transcriptions</code>. It is a hint, not a commit: the utterance's final still follows, or the utterance continues if the caller resumes, and the final text may differ. Always false otherwise. |
 | turn_decision | [TurnDecision](#ondewo.s2t.TurnDecision) |  | The server's decision about the caller's turn on this chunk. Sent only when the request set <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended, and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset otherwise. |
+| processing_metrics | [ProcessingMetrics](#ondewo.s2t.ProcessingMetrics) |  | What the server's processing steps measured and decided for this response. Sent only when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>, on every response of the stream. A non-final response carries the steps recorded since the previous response; a final carries every step of its utterance, i.e. every step since the previous final, including those already sent on the utterance's non-final responses, so a final alone describes its utterance completely. Steps of chunks that sent no response (silence between utterances, a buffered chunk) are carried by the next response. Unset otherwise. (Field 10 is <code>turn_decision</code> of ondewo-s2t-api 7.7.0.) |
 | config | [TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | The configuration for the transcription |
 
 
@@ -1192,6 +1285,7 @@ The transcription message
 | confidence_score | [float](#float) |  | The corresponding confidence score. The confidence estimate between 0.0 and 1.0. A higher number indicates an estimated greater likelihood that the recognized words are correct. |
 | words | [WordDetail](#ondewo.s2t.WordDetail) | repeated | List of the words of transcription with their confidence scores and probable alternatives |
 | alternatives | [TranscriptionAlternative](#ondewo.s2t.TranscriptionAlternative) | repeated | List of alternative transcriptions, confidence scores, words timings and alternative words |
+| detected_language | [string](#string) |  | The language the acoustic model detected in the audio of this transcription, as a locale such as &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in a non-final transcription) or does not detect languages. |
 
 
 
@@ -1233,6 +1327,7 @@ Configuration of the return values of a transcribe request
 | return_word_timing | [bool](#bool) |  | Optional. Whether or not to return timestamps of start and end of the words. Only used in TranscribeFile. |
 | return_end_of_speech_candidate | [bool](#bool) |  | Optional. Whether the server should send an end-of-speech candidate on a stream (see <code>TranscribeStreamResponse.end_of_speech_candidate</code> for what is sent and when). Only used in TranscribeStream, and only acted on under server-side turn detection. Fixed per stream, like <code>return_start_of_speech</code>: the server completes each request config from the one in effect, so a later request without <code>return_options</code> keeps it, but a later <code>return_options</code> block replaces every return option at once and must repeat this field, or the candidate stops for the rest of the stream. Defaults to false: no candidate is sent, exactly as before this field existed. |
 | return_turn_decisions | [bool](#bool) |  | Optional. Whether the server reports its turn decisions on a stream (see <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to false: no decision is sent, exactly as before this field existed. |
+| return_processing_metrics | [bool](#bool) |  | Optional. Whether the server reports what each of its processing steps measured and decided (<code>ProcessingMetrics</code>): audio pre-processing, voice activity detection, acoustic model calls, word timing, turn detection, target speaker detection, post-processing and the response itself, each with its latency, its score and threshold where the component has one, and its decision. Used in TranscribeStream (<code>TranscribeStreamResponse.processing_metrics</code>) and TranscribeFile (<code>TranscribeFileResponse.processing_metrics</code>). Meant for diagnosis and benchmarks; the server measures with timers only and makes no extra model call for it. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to false: no metrics are collected or sent, exactly as before this field existed. (Field 10 is <code>return_turn_decisions</code> of ondewo-s2t-api 7.7.0.) |
 
 
 
